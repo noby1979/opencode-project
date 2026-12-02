@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "VisitorMetric": {
+      "title": "VisitorMetric",
+      "description": "Aggregate visitor counter metric for the Calibra application.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Cumulative count of recorded application visits."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the most recent recorded visit."
+        }
+      },
+      "required": ["count", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/metrics/{metricId}": {
+      "schema": {
+        "$ref": "#/entities/VisitorMetric"
+      },
+      "description": "Application-wide singleton metrics documents (specifically /metrics/visitors)."
+    }
+  }
+}
