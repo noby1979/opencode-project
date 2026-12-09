@@ -239,14 +239,15 @@ export default function ProgrammerWorkbench({
         <div
           role="tablist"
           aria-label="Programming tools"
-          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg max-w-full overflow-x-auto no-scrollbar"
         >
           <button
             type="button"
+            data-ui-only="true"
             role="tab"
             aria-selected={subMode === 'bitwise'}
             onClick={() => setSubMode('bitwise')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               subMode === 'bitwise'
                 ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -257,10 +258,11 @@ export default function ProgrammerWorkbench({
           </button>
           <button
             type="button"
+            data-ui-only="true"
             role="tab"
             aria-selected={subMode === 'script'}
             onClick={() => setSubMode('script')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               subMode === 'script'
                 ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -286,12 +288,12 @@ export default function ProgrammerWorkbench({
         >
           {/* Instrument Controls */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 max-w-full">
               {/* Word width */}
               <div
                 role="group"
                 aria-label="Word width"
-                className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+                className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg max-w-full overflow-x-auto no-scrollbar"
               >
                 {(
                   [
@@ -305,7 +307,7 @@ export default function ProgrammerWorkbench({
                     key={w}
                     type="button"
                     onClick={() => setWordWidth(w)}
-                    className={`px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       wordWidth === w
                         ? 'bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-400 shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -320,12 +322,12 @@ export default function ProgrammerWorkbench({
               <div
                 role="group"
                 aria-label="Signedness"
-                className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+                className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg max-w-full overflow-x-auto no-scrollbar"
               >
                 <button
                   type="button"
                   onClick={() => setSigned(true)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     signed
                       ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400'
@@ -336,7 +338,7 @@ export default function ProgrammerWorkbench({
                 <button
                   type="button"
                   onClick={() => setSigned(false)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     !signed
                       ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400'
@@ -347,7 +349,7 @@ export default function ProgrammerWorkbench({
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {bitwiseOutcome.result && (
                 <>
                   <button
@@ -356,7 +358,7 @@ export default function ProgrammerWorkbench({
                       const n = Number(bitwiseOutcome.result!.displayValue);
                       if (Number.isFinite(n)) onSendToCalculator(n);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
                   >
                     <Calculator className="w-3.5 h-3.5" />
                     <span>Use in Calculator</span>
@@ -365,7 +367,7 @@ export default function ProgrammerWorkbench({
                   <button
                     type="button"
                     onClick={handleLogBitwise}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
                   >
                     {logged ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
                     <span>{logged ? 'Logged' : 'Log'}</span>
@@ -376,7 +378,7 @@ export default function ProgrammerWorkbench({
           </div>
 
           {/* Presets */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
             {BITWISE_PRESETS.map((p) => (
               <button
                 key={p.label}
@@ -386,7 +388,7 @@ export default function ProgrammerWorkbench({
                   setRadix(p.radix);
                   setProgExpr(p.expr);
                 }}
-                className="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap"
+                className="px-2.5 py-1 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
               >
                 {p.label}
               </button>
@@ -395,8 +397,8 @@ export default function ProgrammerWorkbench({
 
           {/* Expression Display & Radix Readout */}
           <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 space-y-3">
-            <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              <div className="flex flex-wrap items-center gap-2">
                 <span>{wordWidth}-bit</span>
                 <span aria-hidden="true">·</span>
                 <span>Popcount {activeFormats.popcount}</span>
@@ -406,7 +408,7 @@ export default function ProgrammerWorkbench({
               <button
                 type="button"
                 onClick={() => setProgExpr('0')}
-                className="text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
+                className="min-h-[36px] sm:min-h-0 px-2 sm:px-0 text-slate-500 hover:text-slate-900 dark:hover:text-slate-200"
               >
                 Clear
               </button>
@@ -450,7 +452,7 @@ export default function ProgrammerWorkbench({
                       <button
                         type="button"
                         onClick={() => handleSwitchRadix(row.b)}
-                        className="flex-1 flex items-baseline gap-3 text-left min-w-0"
+                        className="flex-1 min-h-[40px] sm:min-h-0 flex items-baseline gap-3 text-left min-w-0 py-1 sm:py-0"
                       >
                         <span
                           className={`w-9 text-xs font-mono font-semibold shrink-0 ${
@@ -468,9 +470,11 @@ export default function ProgrammerWorkbench({
 
                       <button
                         type="button"
+                        data-ui-only="true"
                         onClick={() => handleCopy(row.label, row.copyVal)}
                         title={`Copy ${row.label}`}
-                        className="p-1 rounded text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 shrink-0"
+                        aria-label={`Copy ${row.label}`}
+                        className="min-h-[40px] min-w-[40px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1 rounded text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 shrink-0"
                       >
                         {copiedKey === row.label ? (
                           <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -487,12 +491,12 @@ export default function ProgrammerWorkbench({
 
           {/* Interactive Bit-Flip Register Grid */}
           <div className="p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0D1119] space-y-2">
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
               <span className="font-semibold text-slate-700 dark:text-slate-300">
                 Bit Register Inspector
               </span>
               <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                Click any bit (MSB {wordWidth - 1} → LSB 0) to toggle
+                Tap any bit (MSB {wordWidth - 1} → LSB 0) to toggle
               </span>
             </div>
 
@@ -515,7 +519,7 @@ export default function ProgrammerWorkbench({
                           type="button"
                           onClick={() => handleToggleBit(bitPos)}
                           title={`Toggle bit ${bitPos}`}
-                          className={`h-7 font-mono text-xs font-semibold rounded transition-colors ${
+                          className={`h-10 sm:h-7 font-mono text-xs font-semibold rounded transition-colors ${
                             bitVal === 1
                               ? 'bg-amber-600 text-white dark:bg-amber-500 dark:text-slate-950'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -543,7 +547,7 @@ export default function ProgrammerWorkbench({
                     type="button"
                     disabled={!enabled}
                     onClick={() => setProgExpr((p) => (p === '0' ? d : p + d))}
-                    className="min-h-[42px] text-sm font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E2636] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                    className="min-h-[44px] sm:min-h-[42px] text-sm font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E2636] disabled:opacity-30 disabled:pointer-events-none transition-colors"
                   >
                     {d}
                   </button>
@@ -552,14 +556,14 @@ export default function ProgrammerWorkbench({
               <button
                 type="button"
                 onClick={() => setProgExpr((p) => (p === '0' ? '0x' : p + '0x'))}
-                className="min-h-[42px] text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-amber-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-[#1E2636]"
+                className="min-h-[44px] sm:min-h-[42px] text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-amber-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-[#1E2636]"
               >
                 0x
               </button>
               <button
                 type="button"
                 onClick={() => setProgExpr((p) => (p === '0' ? '0b' : p + '0b'))}
-                className="min-h-[42px] text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-amber-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-[#1E2636]"
+                className="min-h-[44px] sm:min-h-[42px] text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-amber-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-[#1E2636]"
               >
                 0b
               </button>
@@ -586,7 +590,7 @@ export default function ProgrammerWorkbench({
                   onClick={() =>
                     setProgExpr((p) => (p === '0' && !op.insert.startsWith(' ') ? op.insert : p + op.insert))
                   }
-                  className="min-h-[42px] text-xs font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E2636] transition-colors"
+                  className="min-h-[44px] sm:min-h-[42px] text-xs font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E2636] transition-colors"
                 >
                   {op.label}
                 </button>
@@ -598,21 +602,21 @@ export default function ProgrammerWorkbench({
               <button
                 type="button"
                 onClick={() => setProgExpr('0')}
-                className="min-h-[44px] text-sm font-mono font-semibold rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/80 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300"
+                className="min-h-[48px] sm:min-h-[44px] text-sm font-mono font-semibold rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/80 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300"
               >
                 AC
               </button>
               <button
                 type="button"
                 onClick={() => setProgExpr((p) => p + '(')}
-                className="min-h-[44px] text-sm font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
+                className="min-h-[48px] sm:min-h-[44px] text-sm font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
               >
                 (
               </button>
               <button
                 type="button"
                 onClick={() => setProgExpr((p) => p + ')')}
-                className="min-h-[44px] text-sm font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
+                className="min-h-[48px] sm:min-h-[44px] text-sm font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
               >
                 )
               </button>
@@ -622,7 +626,7 @@ export default function ProgrammerWorkbench({
                   setProgExpr((p) => (p.length <= 1 ? '0' : p.slice(0, -1)))
                 }
                 aria-label="Backspace"
-                className="min-h-[44px] flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
+                className="min-h-[48px] sm:min-h-[44px] flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
               >
                 <Delete className="w-4 h-4" />
               </button>
@@ -640,7 +644,7 @@ export default function ProgrammerWorkbench({
                         isOp ? p + ' / ' : p === '0' ? k : p + k
                       )
                     }
-                    className={`min-h-[44px] font-mono font-semibold rounded-lg border transition-colors disabled:opacity-30 disabled:pointer-events-none ${
+                    className={`min-h-[48px] sm:min-h-[44px] font-mono font-semibold rounded-lg border transition-colors disabled:opacity-30 disabled:pointer-events-none ${
                       isOp
                         ? 'text-base border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1C2331] text-amber-700 dark:text-amber-400'
                         : 'text-sm border-slate-200 dark:border-slate-800 bg-white dark:bg-[#19202D] text-slate-900 dark:text-slate-100'
@@ -664,7 +668,7 @@ export default function ProgrammerWorkbench({
                         isOp ? p + ' * ' : p === '0' ? k : p + k
                       )
                     }
-                    className={`min-h-[44px] font-mono font-semibold rounded-lg border transition-colors disabled:opacity-30 disabled:pointer-events-none ${
+                    className={`min-h-[48px] sm:min-h-[44px] font-mono font-semibold rounded-lg border transition-colors disabled:opacity-30 disabled:pointer-events-none ${
                       isOp
                         ? 'text-base border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1C2331] text-amber-700 dark:text-amber-400'
                         : 'text-sm border-slate-200 dark:border-slate-800 bg-white dark:bg-[#19202D] text-slate-900 dark:text-slate-100'
@@ -688,7 +692,7 @@ export default function ProgrammerWorkbench({
                         isOp ? p + ' - ' : p === '0' ? k : p + k
                       )
                     }
-                    className={`min-h-[44px] font-mono font-semibold rounded-lg border transition-colors disabled:opacity-30 disabled:pointer-events-none ${
+                    className={`min-h-[48px] sm:min-h-[44px] font-mono font-semibold rounded-lg border transition-colors disabled:opacity-30 disabled:pointer-events-none ${
                       isOp
                         ? 'text-base border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1C2331] text-amber-700 dark:text-amber-400'
                         : 'text-sm border-slate-200 dark:border-slate-800 bg-white dark:bg-[#19202D] text-slate-900 dark:text-slate-100'
@@ -702,14 +706,14 @@ export default function ProgrammerWorkbench({
               <button
                 type="button"
                 onClick={() => setProgExpr((p) => p + ', ')}
-                className="min-h-[44px] text-sm font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#19202D] text-slate-700 dark:text-slate-200"
+                className="min-h-[48px] sm:min-h-[44px] text-sm font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#19202D] text-slate-700 dark:text-slate-200"
               >
                 ,
               </button>
               <button
                 type="button"
                 onClick={() => setProgExpr((p) => (p === '0' ? '0' : p + '0'))}
-                className="min-h-[44px] text-sm font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#19202D] text-slate-900 dark:text-slate-100"
+                className="min-h-[48px] sm:min-h-[44px] text-sm font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#19202D] text-slate-900 dark:text-slate-100"
               >
                 0
               </button>
@@ -728,14 +732,14 @@ export default function ProgrammerWorkbench({
                     );
                   }
                 }}
-                className="min-h-[44px] text-sm font-mono font-bold rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950"
+                className="min-h-[48px] sm:min-h-[44px] text-sm font-mono font-bold rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950"
               >
                 =
               </button>
               <button
                 type="button"
                 onClick={() => setProgExpr((p) => p + ' + ')}
-                className="min-h-[44px] text-base font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1C2331] text-amber-700 dark:text-amber-400"
+                className="min-h-[48px] sm:min-h-[44px] text-base font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1C2331] text-amber-700 dark:text-amber-400"
               >
                 +
               </button>
@@ -760,7 +764,7 @@ export default function ProgrammerWorkbench({
         >
           {/* Presets & Actions */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
               {SCRIPT_PRESETS.map((preset) => (
                 <button
                   key={preset.label}
@@ -769,7 +773,7 @@ export default function ProgrammerWorkbench({
                     setScriptSource(preset.code);
                     setExecutedSource(preset.code);
                   }}
-                  className="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap"
+                  className="px-2.5 py-1 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
                 >
                   {preset.label}
                 </button>
@@ -783,7 +787,7 @@ export default function ProgrammerWorkbench({
                   setScriptSource('');
                   setExecutedSource('');
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Clear</span>
@@ -793,7 +797,7 @@ export default function ProgrammerWorkbench({
                 <button
                   type="button"
                   onClick={() => onSendToCalculator(scriptOutcome.numericValue!)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
                 >
                   <Calculator className="w-3.5 h-3.5" />
                   <span>Use Result</span>
@@ -804,7 +808,7 @@ export default function ProgrammerWorkbench({
                 type="button"
                 onClick={handleLogScript}
                 disabled={Boolean(scriptOutcome.error)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors whitespace-nowrap"
               >
                 {logged ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
                 <span>{logged ? 'Logged' : 'Log'}</span>
@@ -813,7 +817,7 @@ export default function ProgrammerWorkbench({
               <button
                 type="button"
                 onClick={() => setExecutedSource(scriptSource)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>Run Script</span>
@@ -834,7 +838,7 @@ export default function ProgrammerWorkbench({
               spellCheck={false}
               aria-label="Calibra mathematical program editor"
               placeholder={'let x = 12\nfn sq(v) = v * v\nprint("Square:", sq(x))\nsq(x)'}
-              className="w-full p-3.5 bg-transparent font-mono text-xs sm:text-sm leading-relaxed text-slate-900 dark:text-slate-100 focus:outline-none resize-y"
+              className="w-full p-3.5 bg-transparent font-mono text-base sm:text-sm leading-relaxed text-slate-900 dark:text-slate-100 focus:outline-none resize-y"
             />
           </div>
 

@@ -203,12 +203,12 @@ export default function HistoryLog({
   return (
     <aside
       aria-label="Calculation and conversion history log"
-      className="flex flex-col h-full min-h-[520px] lg:max-h-[calc(100vh-112px)] bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
+      className="flex flex-col h-full min-h-[360px] lg:min-h-[520px] lg:max-h-[calc(100vh-112px)] bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
     >
       {/* Header */}
-      <div className="px-4 pt-4 pb-3 border-b border-slate-200 dark:border-slate-800 space-y-3">
+      <div className="px-3.5 sm:px-4 pt-3.5 sm:pt-4 pb-3 border-b border-slate-200 dark:border-slate-800 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-baseline gap-2">
+          <div className="flex items-baseline gap-2 min-w-0">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               History Tape
             </h2>
@@ -217,13 +217,13 @@ export default function HistoryLog({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={handleExportTxt}
               disabled={entries.length === 0}
               title="Export history tape (.txt)"
-              className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 min-h-[40px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export</span>
@@ -237,14 +237,14 @@ export default function HistoryLog({
                     onClearAll();
                     setConfirmClear(false);
                   }}
-                  className="px-2 py-1 text-xs font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-md transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[40px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-md transition-colors whitespace-nowrap shrink-0"
                 >
                   Confirm
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmClear(false)}
-                  className="px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[40px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0"
                 >
                   Cancel
                 </button>
@@ -254,7 +254,7 @@ export default function HistoryLog({
                 type="button"
                 onClick={() => setConfirmClear(true)}
                 disabled={entries.length === 0}
-                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 min-h-[40px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap shrink-0"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Clear</span>
@@ -267,7 +267,7 @@ export default function HistoryLog({
         <div
           role="tablist"
           aria-label="Filter history entries"
-          className="grid grid-cols-8 gap-0.5 p-1 bg-slate-100 dark:bg-slate-900/90 rounded-lg"
+          className="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-900/90 rounded-lg"
         >
           {(
             [
@@ -287,7 +287,7 @@ export default function HistoryLog({
               aria-selected={filter === tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`px-0.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[38px] lg:min-h-[30px] px-1.5 py-1 text-xs sm:text-[11px] font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 filter === tab.id
                   ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -307,14 +307,14 @@ export default function HistoryLog({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search expressions, roots, notes..."
             aria-label="Search history tape"
-            className="w-full pl-8 pr-8 py-1.5 text-xs bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+            className="w-full min-h-[44px] sm:min-h-0 pl-8 pr-10 sm:pr-8 py-2 sm:py-1.5 text-base sm:text-xs bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
+              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center absolute right-0 sm:right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -358,11 +358,11 @@ export default function HistoryLog({
                 className="group px-4 py-3 hover:bg-slate-50/90 dark:hover:bg-slate-800/35 transition-colors"
               >
                 {/* Unboxed metadata row (zero-pill discipline) */}
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  <div className="flex items-center gap-1.5 truncate">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-1.5 truncate min-w-0">
                     <span>{formatTime(entry.timestamp)}</span>
                     <span aria-hidden="true">·</span>
-                    <span>
+                    <span className="truncate">
                       {entry.kind === 'calculation'
                         ? `${entry.angleMode} · ${entry.notationMode}`
                         : entry.kind === 'quadratic'
@@ -396,40 +396,40 @@ export default function HistoryLog({
                   </div>
 
                   {/* Row Actions */}
-                  <div className="flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0">
+                  <div className="flex items-center gap-0.5 sm:gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity shrink-0">
                     <button
                       type="button"
                       onClick={() => startEditNote(entry)}
                       title="Add or edit note"
                       aria-label="Add or edit note"
-                      className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700/60"
+                      className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 sm:p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700/60"
                     >
-                      <Pencil className="w-3 h-3" />
+                      <Pencil className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onTogglePin(entry.id)}
                       title={entry.pinned ? 'Unpin entry' : 'Pin entry'}
                       aria-label={entry.pinned ? 'Unpin entry' : 'Pin entry'}
-                      className={`p-1 rounded hover:bg-slate-200/60 dark:hover:bg-slate-700/60 ${
+                      className={`min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 sm:p-1 rounded hover:bg-slate-200/60 dark:hover:bg-slate-700/60 ${
                         entry.pinned
                           ? 'text-amber-600 dark:text-amber-400'
                           : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                       }`}
                     >
-                      <Pin className="w-3 h-3" />
+                      <Pin className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleCopy(entry.id, copyText)}
                       title="Copy result"
                       aria-label="Copy result"
-                      className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700/60"
+                      className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 sm:p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700/60"
                     >
                       {copiedId === entry.id ? (
-                        <Check className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-emerald-600 dark:text-emerald-400" />
                       ) : (
-                        <Copy className="w-3 h-3" />
+                        <Copy className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                       )}
                     </button>
                     <button
@@ -437,9 +437,9 @@ export default function HistoryLog({
                       onClick={() => onDeleteEntry(entry.id)}
                       title="Delete entry"
                       aria-label="Delete entry"
-                      className="p-1 rounded text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-200/60 dark:hover:bg-slate-700/60"
+                      className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 sm:p-1 rounded text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-200/60 dark:hover:bg-slate-700/60"
                     >
-                      <X className="w-3 h-3" />
+                      <X className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                     </button>
                   </div>
                 </div>
@@ -625,18 +625,18 @@ export default function HistoryLog({
                       onChange={(e) => setNoteDraft(e.target.value)}
                       placeholder="Add label (e.g. Beam load)"
                       autoFocus
-                      className="flex-1 px-2 py-1 text-xs bg-white dark:bg-slate-900 border border-amber-500 rounded text-slate-900 dark:text-slate-100 focus:outline-none"
+                      className="flex-1 min-w-0 min-h-[40px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-base sm:text-xs bg-white dark:bg-slate-900 border border-amber-500 rounded text-slate-900 dark:text-slate-100 focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className="px-2 py-1 text-xs font-medium bg-amber-600 text-white rounded hover:bg-amber-700 whitespace-nowrap shrink-0"
+                      className="min-h-[40px] sm:min-h-0 px-3 sm:px-2 py-1 text-xs font-medium bg-amber-600 text-white rounded hover:bg-amber-700 whitespace-nowrap shrink-0"
                     >
                       Save
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingNoteId(null)}
-                      className="px-2 py-1 text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap shrink-0"
+                      className="min-h-[40px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap shrink-0"
                     >
                       Cancel
                     </button>

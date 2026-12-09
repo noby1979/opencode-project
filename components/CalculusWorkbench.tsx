@@ -206,7 +206,7 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
   return (
     <div className="space-y-4">
       {/* Header + mode switch */}
-      <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+      <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Calculus</h2>
           <div className="flex items-center gap-1" role="group" aria-label="Angle mode">
@@ -215,7 +215,7 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
                 key={m}
                 type="button"
                 onClick={() => onChangeAngleMode(m)}
-                className={`px-2 py-0.5 text-[11px] font-medium rounded transition-colors ${
+                className={`px-2.5 sm:px-2 py-1 sm:py-0.5 min-h-[40px] sm:min-h-0 text-xs sm:text-[11px] font-medium rounded transition-colors ${
                   angleMode === m
                     ? 'bg-amber-600 text-white dark:bg-amber-500 dark:text-slate-950'
                     : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -230,14 +230,15 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
         <div
           role="group"
           aria-label="Calculus mode"
-          className="inline-flex items-center p-0.5 bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-x-auto max-w-full"
+          className="inline-flex items-center p-0.5 bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg overflow-x-auto no-scrollbar max-w-full"
         >
           {SUB_MODES.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
+              data-ui-only="true"
               onClick={() => setSubMode(id)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 subMode === id
                   ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -261,11 +262,11 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
               onChange={(e) => setExpr(e.target.value)}
               spellCheck={false}
               autoComplete="off"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               placeholder="e.g. x^3 - 3*x + 2"
             />
           </div>
-          <div className="w-24">
+          <div className="w-full sm:w-24">
             <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
               Variable
             </label>
@@ -275,19 +276,19 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
               onChange={(e) => setVariable(e.target.value)}
               spellCheck={false}
               autoComplete="off"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
             />
           </div>
         </div>
 
         {/* Presets */}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
           {PRESETS.map((p) => (
             <button
               key={p.label}
               type="button"
               onClick={() => setExpr(p.expr)}
-              className="px-2 py-1 text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+              className="px-2.5 sm:px-2 py-1 min-h-[40px] sm:min-h-0 text-xs sm:text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
             >
               {p.label}
             </button>
@@ -297,9 +298,9 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
 
       {/* ================= Derivative ================= */}
       {subMode === 'derivative' && (
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="w-28">
+        <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-3">
+            <div className="w-full sm:w-28">
               <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
                 Order n
               </label>
@@ -309,10 +310,10 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
                 max={12}
                 value={order}
                 onChange={(e) => setOrder(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
-            <div className="w-36">
+            <div className="w-full sm:w-36">
               <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
                 Evaluate at {v}₀
               </label>
@@ -320,7 +321,7 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
                 type="text"
                 value={evalPoint}
                 onChange={(e) => setEvalPoint(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
           </div>
@@ -353,8 +354,8 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
 
       {/* ================= Integral ================= */}
       {subMode === 'integral' && (
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-          <div className="inline-flex items-center p-0.5 bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg">
+        <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
+          <div className="inline-flex items-center p-0.5 bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg max-w-full overflow-x-auto no-scrollbar">
             {(
               [
                 { id: 'indefinite', label: 'Indefinite ∫ f dx' },
@@ -365,7 +366,7 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
                 key={m.id}
                 type="button"
                 onClick={() => setIntegralMode(m.id)}
-                className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+                className={`px-3 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   integralMode === m.id
                     ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -406,45 +407,45 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
             )
           ) : (
             <>
-              <div className="flex flex-wrap items-end gap-3">
-                <div className="w-28">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-3">
+                <div className="w-full sm:w-28">
                   <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Lower a</label>
                   <input
                     type="text"
                     value={boundA}
                     onChange={(e) => setBoundA(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
-                <div className="w-28">
+                <div className="w-full sm:w-28">
                   <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Upper b</label>
                   <input
                     type="text"
                     value={boundB}
                     onChange={(e) => setBoundB(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
-                <div className="w-44">
+                <div className="col-span-2 sm:col-span-1 w-full sm:w-44">
                   <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Rule</label>
                   <select
                     value={rule}
                     onChange={(e) => setRule(e.target.value as NumericRule)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   >
                     {NUMERIC_RULES.map((r) => (
                       <option key={r.id} value={r.id}>{r.label}</option>
                     ))}
                   </select>
                 </div>
-                <div className="w-28">
+                <div className="w-full sm:w-28">
                   <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Intervals</label>
                   <input
                     type="number"
                     min={1}
                     value={intervals}
                     onChange={(e) => setIntervals(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -475,9 +476,9 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
 
       {/* ================= Limit ================= */}
       {subMode === 'limit' && (
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="w-32">
+        <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-3">
+            <div className="w-full sm:w-32">
               <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
                 {v} →
               </label>
@@ -485,15 +486,15 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
                 type="text"
                 value={limitPoint}
                 onChange={(e) => setLimitPoint(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
-            <div className="w-44">
+            <div className="w-full sm:w-44">
               <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Side</label>
               <select
                 value={limitSide}
                 onChange={(e) => setLimitSide(e.target.value as LimitSide)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               >
                 {LIMIT_SIDES.map((s) => (
                   <option key={s.id} value={s.id}>{s.label}</option>
@@ -516,7 +517,7 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
               <p className="text-xs text-slate-500 dark:text-slate-400">{limitResult.result.note}</p>
               {limitResult.result.trace.length > 0 && (
                 <details className="text-xs">
-                  <summary className="cursor-pointer text-slate-500 dark:text-slate-400">Approach trace</summary>
+                  <summary className="cursor-pointer py-1.5 sm:py-0 text-slate-500 dark:text-slate-400">Approach trace</summary>
                   <div className="mt-2 max-h-48 overflow-auto rounded-lg border border-slate-200 dark:border-slate-800">
                     <table className="w-full font-mono tabular-nums">
                       <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
@@ -541,18 +542,18 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
 
       {/* ================= Taylor ================= */}
       {subMode === 'taylor' && (
-        <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="w-32">
+        <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-3">
+            <div className="w-full sm:w-32">
               <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Center a</label>
               <input
                 type="text"
                 value={center}
                 onChange={(e) => setCenter(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
-            <div className="w-28">
+            <div className="w-full sm:w-28">
               <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Order n</label>
               <input
                 type="number"
@@ -560,7 +561,7 @@ export default function CalculusWorkbench({ angleMode, onChangeAngleMode }: Calc
                 max={24}
                 value={taylorOrder}
                 onChange={(e) => setTaylorOrder(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
           </div>
@@ -630,8 +631,9 @@ function ResultRow({ label, value, copyKey, copiedKey, onCopy }: ResultRowProps)
       </div>
       <button
         type="button"
+        data-ui-only="true"
         onClick={() => onCopy(copyKey, value)}
-        className="shrink-0 inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+        className="shrink-0 inline-flex items-center gap-1 px-3 sm:px-2 py-1.5 sm:py-1 min-h-[44px] sm:min-h-0 text-xs sm:text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
         aria-label={`Copy ${label}`}
       >
         {copiedKey === copyKey ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}

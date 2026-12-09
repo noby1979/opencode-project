@@ -55,8 +55,9 @@ export default function StepByStepPanel({
             >
               <button
                 type="button"
+                data-ui-only="true"
                 onClick={() => setViewMode('all')}
-                className={`px-2 py-0.5 text-[11px] font-medium rounded transition-colors ${
+                className={`min-h-[38px] sm:min-h-0 px-2.5 sm:px-2 py-1 sm:py-0.5 text-xs sm:text-[11px] font-medium rounded transition-colors ${
                   viewMode === 'all'
                     ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -66,11 +67,12 @@ export default function StepByStepPanel({
               </button>
               <button
                 type="button"
+                data-ui-only="true"
                 onClick={() => {
                   setViewMode('walkthrough');
                   setRevealedCount(1);
                 }}
-                className={`px-2 py-0.5 text-[11px] font-medium rounded transition-colors ${
+                className={`min-h-[38px] sm:min-h-0 px-2.5 sm:px-2 py-1 sm:py-0.5 text-xs sm:text-[11px] font-medium rounded transition-colors ${
                   viewMode === 'walkthrough'
                     ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -114,24 +116,26 @@ export default function StepByStepPanel({
 
       {/* Interactive Walkthrough Controls */}
       {viewMode === 'walkthrough' && steps.length > 1 && (
-        <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
+        <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
+              data-ui-only="true"
               onClick={() => setRevealedCount((c) => Math.max(1, c - 1))}
               disabled={clampedRevealed <= 1}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+              className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition-colors"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Prev</span>
             </button>
             <button
               type="button"
+              data-ui-only="true"
               onClick={() =>
                 setRevealedCount((c) => Math.min(steps.length, c + 1))
               }
               disabled={clampedRevealed >= steps.length}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+              className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded-md bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 disabled:opacity-40 disabled:pointer-events-none transition-colors"
             >
               <span>Next Step</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -141,18 +145,20 @@ export default function StepByStepPanel({
           <div className="flex items-center gap-2">
             <button
               type="button"
+              data-ui-only="true"
               onClick={() => setRevealedCount(1)}
               disabled={clampedRevealed <= 1}
-              className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 disabled:opacity-40"
+              className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 disabled:opacity-40"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>
             </button>
             <button
               type="button"
+              data-ui-only="true"
               onClick={() => setRevealedCount(steps.length)}
               disabled={clampedRevealed >= steps.length}
-              className="px-2 py-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline disabled:opacity-40"
+              className="min-h-[44px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline disabled:opacity-40"
             >
               Reveal All
             </button>

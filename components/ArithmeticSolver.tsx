@@ -141,7 +141,7 @@ export default function ArithmeticSolver({
         <div
           role="tablist"
           aria-label="Arithmetic tools"
-          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg max-w-full overflow-x-auto no-scrollbar"
         >
           {(
             [
@@ -153,10 +153,11 @@ export default function ArithmeticSolver({
             <button
               key={tab.id}
               type="button"
+              data-ui-only="true"
               role="tab"
               aria-selected={subMode === tab.id}
               onClick={() => setSubMode(tab.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 subMode === tab.id
                   ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -179,13 +180,13 @@ export default function ArithmeticSolver({
       {/* Mode 1: PEMDAS Expression Solver */}
       {subMode === 'pemdas' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
             {ARITH_PRESETS.map((preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => setExpr(preset)}
-                className="px-2.5 py-1 text-xs font-mono rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap"
+                className="px-2.5 py-1 min-h-[40px] sm:min-h-0 text-xs font-mono rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
               >
                 {preset}
               </button>
@@ -217,11 +218,11 @@ export default function ArithmeticSolver({
             pemdasOutcome.result && (
               <div className="space-y-4">
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                  <div className="space-y-1">
+                  <div className="space-y-1 min-w-0 flex-1">
                     <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
                       Exact Result
                     </div>
-                    <div className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-amber-700 dark:text-amber-400">
+                    <div className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-amber-700 dark:text-amber-400 break-all">
                       = {pemdasOutcome.result.formatted}
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -235,23 +236,24 @@ export default function ArithmeticSolver({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() =>
                         onSendToCalculator(pemdasOutcome.result!.value)
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
                     >
                       <Calculator className="w-3.5 h-3.5" />
                       <span>Use in Calculator</span>
                     </button>
                     <button
                       type="button"
+                      data-ui-only="true"
                       onClick={() =>
                         handleCopy('pemdas', pemdasOutcome.result!.formatted)
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
                     >
                       {copiedKey === 'pemdas' ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -263,7 +265,7 @@ export default function ArithmeticSolver({
                     <button
                       type="button"
                       onClick={handleLogPemdas}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
                     >
                       {logged ? (
                         <>
@@ -305,7 +307,7 @@ export default function ArithmeticSolver({
                 aria-label="First numerator"
                 value={n1}
                 onChange={(e) => setN1(e.target.value)}
-                className="w-24 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none border-b border-slate-300 dark:border-slate-700 pb-1"
+                className="w-28 sm:w-24 min-h-[44px] sm:min-h-0 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none border-b border-slate-300 dark:border-slate-700 pb-1"
               />
               <input
                 type="text"
@@ -313,17 +315,17 @@ export default function ArithmeticSolver({
                 aria-label="First denominator"
                 value={d1}
                 onChange={(e) => setD1(e.target.value)}
-                className="w-24 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none pt-0.5"
+                className="w-28 sm:w-24 min-h-[44px] sm:min-h-0 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none pt-0.5"
               />
             </div>
 
-            <div className="flex items-center justify-center gap-1">
+            <div className="flex items-center justify-center gap-1.5 sm:gap-1">
               {(['+', '-', '*', '/'] as const).map((op) => (
                 <button
                   key={op}
                   type="button"
                   onClick={() => setFracOp(op)}
-                  className={`w-9 h-9 rounded-lg font-mono text-base font-semibold border transition-colors ${
+                  className={`w-11 h-11 sm:w-9 sm:h-9 rounded-lg font-mono text-base font-semibold border transition-colors flex items-center justify-center ${
                     fracOp === op
                       ? 'bg-amber-600 border-amber-600 text-white'
                       : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -341,7 +343,7 @@ export default function ArithmeticSolver({
                 aria-label="Second numerator"
                 value={n2}
                 onChange={(e) => setN2(e.target.value)}
-                className="w-24 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none border-b border-slate-300 dark:border-slate-700 pb-1"
+                className="w-28 sm:w-24 min-h-[44px] sm:min-h-0 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none border-b border-slate-300 dark:border-slate-700 pb-1"
               />
               <input
                 type="text"
@@ -349,7 +351,7 @@ export default function ArithmeticSolver({
                 aria-label="Second denominator"
                 value={d2}
                 onChange={(e) => setD2(e.target.value)}
-                className="w-24 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none pt-0.5"
+                className="w-28 sm:w-24 min-h-[44px] sm:min-h-0 text-center bg-transparent font-mono tabular-nums text-lg font-semibold text-slate-900 dark:text-slate-100 focus:outline-none pt-0.5"
               />
             </div>
           </div>
@@ -362,11 +364,11 @@ export default function ArithmeticSolver({
             fractionOutcome.result && (
               <div className="space-y-4">
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                  <div className="space-y-1">
+                  <div className="space-y-1 min-w-0">
                     <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
                       Simplified Rational Result
                     </div>
-                    <div className="font-mono tabular-nums text-2xl font-semibold text-amber-700 dark:text-amber-400">
+                    <div className="font-mono tabular-nums text-2xl font-semibold text-amber-700 dark:text-amber-400 break-all">
                       = {fractionOutcome.result.simplified}
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -380,7 +382,7 @@ export default function ArithmeticSolver({
                   <button
                     type="button"
                     onClick={handleLogFraction}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
                   >
                     {logged ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
                     <span>{logged ? 'Logged' : 'Log to History'}</span>
@@ -459,7 +461,7 @@ export default function ArithmeticSolver({
                     <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                       Prime Factorization · {numberTheoryOutcome.result.isPrime ? 'Prime' : 'Composite'} · {numberTheoryOutcome.result.parity}
                     </span>
-                    <p className="mt-1 font-mono tabular-nums text-xl font-semibold text-amber-700 dark:text-amber-400">
+                    <p className="mt-1 font-mono tabular-nums text-xl font-semibold text-amber-700 dark:text-amber-400 break-words">
                       {numberTheoryOutcome.result.n} = {numberTheoryOutcome.result.factorization}
                     </p>
                   </div>
@@ -468,7 +470,7 @@ export default function ArithmeticSolver({
                     <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                       Positive Divisors ({numberTheoryOutcome.result.divisors.length})
                     </span>
-                    <p className="mt-1 font-mono tabular-nums text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+                    <p className="mt-1 font-mono tabular-nums text-xs text-slate-800 dark:text-slate-200 leading-relaxed break-words">
                       {numberTheoryOutcome.result.divisors.slice(0, 60).join(', ')}
                       {numberTheoryOutcome.result.divisors.length > 60 ? ' ...' : ''}
                     </p>

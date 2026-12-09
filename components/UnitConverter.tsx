@@ -190,7 +190,7 @@ export default function UnitConverter({
         <div
           role="tablist"
           aria-label="Unit conversion categories"
-          className="flex flex-wrap gap-1.5"
+          className="flex sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0"
         >
           {UNIT_CATEGORIES.map((cat) => {
             const active = cat.id === activeCategory.id;
@@ -201,7 +201,7 @@ export default function UnitConverter({
                 aria-selected={active}
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-amber-600 border-amber-600 text-white dark:bg-amber-500 dark:border-amber-500 dark:text-slate-950'
                     : 'bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -233,7 +233,7 @@ export default function UnitConverter({
                   onClick={() =>
                     onChangeState({ ...state, inputValue: preset })
                   }
-                  className="px-1.5 py-0.5 text-[11px] font-mono rounded text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
+                  className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 px-2 sm:px-1.5 py-0.5 text-xs sm:text-[11px] font-mono rounded text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors flex items-center justify-center"
                 >
                   {preset}
                 </button>
@@ -265,7 +265,7 @@ export default function UnitConverter({
             onChange={(e) =>
               onChangeState({ ...state, fromUnitId: e.target.value })
             }
-            className="w-full px-3 py-2 text-xs font-medium bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 text-base sm:text-xs font-medium bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
           >
             {activeCategory.units.map((u) => (
               <option key={u.id} value={u.id}>
@@ -282,9 +282,9 @@ export default function UnitConverter({
             onClick={handleSwap}
             title="Swap units"
             aria-label="Swap source and target units"
-            className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
           >
-            <ArrowLeftRight className="w-4 h-4" />
+            <ArrowLeftRight className="w-4 h-4 rotate-90 md:rotate-0 transition-transform" />
           </button>
         </div>
 
@@ -299,9 +299,10 @@ export default function UnitConverter({
             </label>
             <button
               type="button"
+              data-ui-only="true"
               onClick={() => handleCopy('main', formattedOutput)}
               disabled={!Number.isFinite(convertedValue)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 disabled:opacity-40 transition-colors"
+              className="inline-flex items-center gap-1 min-h-[40px] sm:min-h-0 px-2 sm:px-0 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 disabled:opacity-40 transition-colors"
             >
               {copiedKey === 'main' ? (
                 <>
@@ -332,7 +333,7 @@ export default function UnitConverter({
             onChange={(e) =>
               onChangeState({ ...state, toUnitId: e.target.value })
             }
-            className="w-full px-3 py-2 text-xs font-medium bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 text-base sm:text-xs font-medium bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
           >
             {activeCategory.units.map((u) => (
               <option key={u.id} value={u.id}>
@@ -345,16 +346,17 @@ export default function UnitConverter({
 
       {/* Formula & Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1 pb-2 border-b border-slate-200 dark:border-slate-800">
-        <p className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400">
+        <p className="text-xs font-mono tabular-nums text-slate-600 dark:text-slate-400 min-w-0 break-words">
           {formulaHint}
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            data-ui-only="true"
             onClick={() => setShowSteps((s) => !s)}
             aria-pressed={showSteps}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               showSteps
                 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-500/50 text-amber-800 dark:text-amber-300'
                 : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
@@ -371,7 +373,7 @@ export default function UnitConverter({
               onSendToCalculator(convertedValue)
             }
             disabled={!Number.isFinite(convertedValue)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors disabled:opacity-40 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors disabled:opacity-40 whitespace-nowrap shrink-0"
           >
             <Calculator className="w-3.5 h-3.5" />
             <span>Use in Calculator</span>
@@ -381,7 +383,7 @@ export default function UnitConverter({
             type="button"
             onClick={handleLog}
             disabled={!Number.isFinite(convertedValue)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors disabled:opacity-40 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors disabled:opacity-40 whitespace-nowrap shrink-0"
           >
             {loggedFeedback ? (
               <>
@@ -423,24 +425,19 @@ export default function UnitConverter({
             return (
               <div
                 key={unit.id}
-                onClick={() =>
-                  onChangeState({ ...state, toUnitId: unit.id })
-                }
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onChangeState({ ...state, toUnitId: unit.id });
-                  }
-                }}
-                className={`group flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border cursor-pointer transition-colors ${
+                className={`group flex items-center justify-between gap-2 px-3 py-2 rounded-lg border transition-colors ${
                   isTarget
                     ? 'border-amber-500/60 bg-amber-50/50 dark:bg-amber-950/20'
                     : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0D1119] hover:border-slate-300 dark:hover:border-slate-700'
                 }`}
               >
-                <div className="min-w-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onChangeState({ ...state, toUnitId: unit.id })
+                  }
+                  className="min-w-0 flex-1 text-left py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                >
                   <p className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">
                     {unit.name}
                   </p>
@@ -450,17 +447,15 @@ export default function UnitConverter({
                       {unit.symbol}
                     </span>
                   </p>
-                </div>
+                </button>
 
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleCopy(unit.id, formatted);
-                  }}
+                  data-ui-only="true"
+                  onClick={() => handleCopy(unit.id, formatted)}
                   title={`Copy ${unit.name} value`}
                   aria-label={`Copy ${unit.name} value`}
-                  className="p-1.5 rounded text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 shrink-0"
+                  className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 shrink-0"
                 >
                   {copiedKey === unit.id ? (
                     <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />

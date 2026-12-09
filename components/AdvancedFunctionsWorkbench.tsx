@@ -272,7 +272,7 @@ export default function AdvancedFunctionsWorkbench({
         <div
           role="tablist"
           aria-label="Advanced mathematical modules"
-          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 overflow-x-auto max-w-full"
+          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-800 overflow-x-auto no-scrollbar max-w-full"
         >
           {(
             [
@@ -285,10 +285,11 @@ export default function AdvancedFunctionsWorkbench({
             <button
               key={id}
               type="button"
+              data-ui-only="true"
               role="tab"
               aria-selected={subMode === id}
               onClick={() => setSubMode(id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 subMode === id
                   ? 'bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -300,7 +301,7 @@ export default function AdvancedFunctionsWorkbench({
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {subMode === 'calculus' && (
             <div
               role="group"
@@ -312,7 +313,7 @@ export default function AdvancedFunctionsWorkbench({
                   key={mode}
                   type="button"
                   onClick={() => onChangeAngleMode(mode)}
-                  className={`px-2 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 sm:px-2 py-1 min-h-[44px] sm:min-h-0 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     angleMode === mode
                       ? 'bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-400 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -326,9 +327,10 @@ export default function AdvancedFunctionsWorkbench({
 
           <button
             type="button"
+            data-ui-only="true"
             onClick={() => setShowSteps((s) => !s)}
             aria-pressed={showSteps}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               showSteps
                 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-500/50 text-amber-800 dark:text-amber-300'
                 : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
@@ -341,7 +343,7 @@ export default function AdvancedFunctionsWorkbench({
           <button
             type="button"
             onClick={handleLogCurrent}
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Log to Tape</span>
@@ -354,7 +356,7 @@ export default function AdvancedFunctionsWorkbench({
       {/* ==================================================================== */}
       {subMode === 'calculus' && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
             {CALCULUS_PRESETS.map((preset) => (
               <button
                 key={preset.label}
@@ -365,7 +367,7 @@ export default function AdvancedFunctionsWorkbench({
                   setCalcA(preset.a);
                   setCalcB(preset.b);
                 }}
-                className="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
+                className="px-2.5 py-1 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
               >
                 {preset.label}
               </button>
@@ -386,7 +388,7 @@ export default function AdvancedFunctionsWorkbench({
                 value={calcExpr}
                 onChange={(e) => setCalcExpr(e.target.value)}
                 spellCheck={false}
-                className="w-full px-3 py-2 text-sm font-mono bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
               />
             </div>
 
@@ -403,7 +405,7 @@ export default function AdvancedFunctionsWorkbench({
                 step="any"
                 value={calcX0}
                 onChange={(e) => setCalcX0(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
               />
             </div>
 
@@ -420,7 +422,7 @@ export default function AdvancedFunctionsWorkbench({
                 step="any"
                 value={calcA}
                 onChange={(e) => setCalcA(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
               />
             </div>
 
@@ -437,7 +439,7 @@ export default function AdvancedFunctionsWorkbench({
                 step="any"
                 value={calcB}
                 onChange={(e) => setCalcB(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+                className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
               />
             </div>
           </div>
@@ -487,7 +489,7 @@ export default function AdvancedFunctionsWorkbench({
                             type="button"
                             onClick={() => onSendToCalculator(metric.val!)}
                             title="Send to Scientific Calculator"
-                            className="text-[11px] font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
+                            className="min-h-[36px] sm:min-h-0 px-2 sm:px-0 text-xs sm:text-[11px] font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
                           >
                             Use
                           </button>
@@ -504,7 +506,7 @@ export default function AdvancedFunctionsWorkbench({
               {/* Tangent & Taylor Series Strip */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                       Tangent Line at x₀ = {calcX0}
                     </span>
@@ -514,7 +516,7 @@ export default function AdvancedFunctionsWorkbench({
                         onClick={() =>
                           onOpenMultipleInGrapher([calcExpr, calculusResult.tangentExpr!])
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-0 text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
                       >
                         <LineChart className="w-3.5 h-3.5" />
                         <span>Plot f & Tangent</span>
@@ -527,7 +529,7 @@ export default function AdvancedFunctionsWorkbench({
                 </div>
 
                 <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                         Taylor Polynomial
@@ -536,7 +538,7 @@ export default function AdvancedFunctionsWorkbench({
                         aria-label="Taylor polynomial degree"
                         value={taylorOrder}
                         onChange={(e) => setTaylorOrder(Number(e.target.value))}
-                        className="px-1.5 py-0.5 text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-700 dark:text-slate-200"
+                        className="px-2 py-1 min-h-[40px] sm:min-h-0 text-base sm:text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-700 dark:text-slate-200"
                       >
                         {[1, 2, 3, 4, 5, 6].map((deg) => (
                           <option key={deg} value={deg}>
@@ -551,7 +553,7 @@ export default function AdvancedFunctionsWorkbench({
                         onClick={() =>
                           onOpenMultipleInGrapher([calcExpr, calculusResult.taylorExpr!])
                         }
-                        className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 min-h-[36px] sm:min-h-0 text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
                       >
                         <LineChart className="w-3.5 h-3.5" />
                         <span>Plot f & Taylor</span>
@@ -574,13 +576,13 @@ export default function AdvancedFunctionsWorkbench({
       {subMode === 'complex' && (
         <div className="space-y-4">
           {/* Operation Picker */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
             {COMPLEX_OPS.map((op) => (
               <button
                 key={op.id}
                 type="button"
                 onClick={() => setComplexOp(op.id)}
-                className={`px-2.5 py-1.5 text-xs font-mono font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-mono font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                   complexOp === op.id
                     ? 'bg-amber-600 border-amber-600 text-white'
                     : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-amber-500'
@@ -608,7 +610,7 @@ export default function AdvancedFunctionsWorkbench({
                     step="any"
                     value={a1}
                     onChange={(e) => setA1(e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
+                    className="w-full px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
                   />
                 </div>
                 <div>
@@ -621,7 +623,7 @@ export default function AdvancedFunctionsWorkbench({
                     step="any"
                     value={b1}
                     onChange={(e) => setB1(e.target.value)}
-                    className="w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
+                    className="w-full px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -644,7 +646,7 @@ export default function AdvancedFunctionsWorkbench({
                       step="any"
                       value={a2}
                       onChange={(e) => setA2(e.target.value)}
-                      className="w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
+                      className="w-full px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
                     />
                   </div>
                   <div>
@@ -657,7 +659,7 @@ export default function AdvancedFunctionsWorkbench({
                       step="any"
                       value={b2}
                       onChange={(e) => setB2(e.target.value)}
-                      className="w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
+                      className="w-full px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
                     />
                   </div>
                 </div>
@@ -676,7 +678,7 @@ export default function AdvancedFunctionsWorkbench({
                   step="any"
                   value={powerN}
                   onChange={(e) => setPowerN(e.target.value)}
-                  className="w-full px-2.5 py-1.5 text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
+                  className="w-full px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-base sm:text-sm font-mono tabular-nums bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-slate-900 dark:text-slate-100"
                 />
               </div>
             ) : (
@@ -698,18 +700,19 @@ export default function AdvancedFunctionsWorkbench({
           ) : (
             <div className="p-4 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                     Rectangular Form (a + bi)
                   </span>
-                  <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-50">
+                  <p className="font-mono tabular-nums text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-50 break-words">
                     {complexResult.formattedRect}
                   </p>
                 </div>
                 <button
                   type="button"
+                  data-ui-only="true"
                   onClick={() => copyValue('cx', complexResult.formattedRect)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-amber-500"
+                  className="inline-flex items-center gap-1 px-3 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-amber-500"
                 >
                   {copiedKey === 'cx' ? (
                     <>
@@ -762,17 +765,17 @@ export default function AdvancedFunctionsWorkbench({
       {subMode === 'matrix' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2 max-w-full">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
                 Dimension
               </span>
-              <div className="inline-flex p-0.5 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
+              <div className="inline-flex p-0.5 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 max-w-full overflow-x-auto no-scrollbar">
                 {([2, 3, 4] as MatrixSize[]).map((sz) => (
                   <button
                     key={sz}
                     type="button"
                     onClick={() => setMatSize(sz)}
-                    className={`px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       matSize === sz
                         ? 'bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-400 shadow-xs'
                         : 'text-slate-600 dark:text-slate-400'
@@ -784,11 +787,11 @@ export default function AdvancedFunctionsWorkbench({
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex items-center gap-2 max-w-full">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
                 Binary Op
               </span>
-              <div className="inline-flex p-0.5 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
+              <div className="inline-flex p-0.5 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 max-w-full overflow-x-auto no-scrollbar">
                 {(
                   [
                     { id: 'none', label: 'A Only' },
@@ -801,7 +804,7 @@ export default function AdvancedFunctionsWorkbench({
                     key={op.id}
                     type="button"
                     onClick={() => setMatOp(op.id)}
-                    className={`px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       matOp === op.id
                         ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                         : 'text-slate-600 dark:text-slate-400'
@@ -816,7 +819,7 @@ export default function AdvancedFunctionsWorkbench({
 
           {/* Matrix Input Grids */}
           <div className={`grid grid-cols-1 ${matOp !== 'none' ? 'md:grid-cols-2' : ''} gap-4`}>
-            <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
+            <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2 min-w-0">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                   Matrix A ({matSize}×{matSize})
@@ -830,7 +833,7 @@ export default function AdvancedFunctionsWorkbench({
                       )
                     )
                   }
-                  className="text-[11px] font-medium text-amber-600 dark:text-amber-400 hover:underline"
+                  className="min-h-[36px] sm:min-h-0 px-2 sm:px-0 text-xs sm:text-[11px] font-medium text-amber-600 dark:text-amber-400 hover:underline"
                 >
                   Identity I
                 </button>
@@ -855,7 +858,7 @@ export default function AdvancedFunctionsWorkbench({
                           )
                         );
                       }}
-                      className="w-full px-2 py-1.5 text-center font-mono tabular-nums text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
+                      className="w-full min-h-[44px] sm:min-h-0 px-1 sm:px-2 py-1.5 text-center font-mono tabular-nums text-base sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
                     />
                   ))
                 )}
@@ -863,7 +866,7 @@ export default function AdvancedFunctionsWorkbench({
             </div>
 
             {matOp !== 'none' && (
-              <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
+              <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2 min-w-0">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
                     Matrix B ({matSize}×{matSize})
@@ -877,7 +880,7 @@ export default function AdvancedFunctionsWorkbench({
                         )
                       )
                     }
-                    className="text-[11px] font-medium text-amber-600 dark:text-amber-400 hover:underline"
+                    className="min-h-[36px] sm:min-h-0 px-2 sm:px-0 text-xs sm:text-[11px] font-medium text-amber-600 dark:text-amber-400 hover:underline"
                   >
                     Identity I
                   </button>
@@ -902,7 +905,7 @@ export default function AdvancedFunctionsWorkbench({
                             )
                           );
                         }}
-                        className="w-full px-2 py-1.5 text-center font-mono tabular-nums text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
+                        className="w-full min-h-[44px] sm:min-h-0 px-1 sm:px-2 py-1.5 text-center font-mono tabular-nums text-base sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
                       />
                     ))
                   )}
@@ -944,14 +947,14 @@ export default function AdvancedFunctionsWorkbench({
             <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
               Eigenvalues λ
             </span>
-            <span className="font-mono tabular-nums text-sm font-semibold text-amber-700 dark:text-amber-400">
+            <span className="font-mono tabular-nums text-sm font-semibold text-amber-700 dark:text-amber-400 break-words">
               {matrixResult.eigenvalues.join('  ·  ')}
             </span>
           </div>
 
           {/* Derived Matrix Readouts (Inverse, RREF, Binary Result) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
+            <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2 min-w-0">
               <span className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Inverse Matrix A⁻¹
               </span>
@@ -978,7 +981,7 @@ export default function AdvancedFunctionsWorkbench({
               )}
             </div>
 
-            <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2">
+            <div className="p-3.5 bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2 min-w-0">
               <span className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 {matrixResult.binaryResult
                   ? `Result: ${matOp === 'add' ? 'A + B' : matOp === 'sub' ? 'A − B' : 'A · B'}`
@@ -1023,7 +1026,7 @@ export default function AdvancedFunctionsWorkbench({
                 value={statsX}
                 onChange={(e) => setStatsX(e.target.value)}
                 spellCheck={false}
-                className="w-full p-2.5 text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+                className="w-full p-2.5 text-base sm:text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
               />
             </div>
 
@@ -1041,7 +1044,7 @@ export default function AdvancedFunctionsWorkbench({
                 onChange={(e) => setStatsY(e.target.value)}
                 placeholder="Leave empty for univariate stats only"
                 spellCheck={false}
-                className="w-full p-2.5 text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
+                className="w-full p-2.5 text-base sm:text-sm font-mono tabular-nums bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500"
               />
             </div>
           </div>
@@ -1094,7 +1097,7 @@ export default function AdvancedFunctionsWorkbench({
                       onClick={() =>
                         onOpenMultipleInGrapher([statsResult.regression!.equationExpr])
                       }
-                      className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1 min-h-[40px] sm:min-h-0 text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline whitespace-nowrap shrink-0"
                     >
                       <LineChart className="w-3.5 h-3.5" />
                       <span>Plot Line in Grapher</span>

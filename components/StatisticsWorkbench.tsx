@@ -89,7 +89,7 @@ export default function StatisticsWorkbench() {
   return (
     <div className="space-y-4">
       {/* Header + inputs */}
-      <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+      <div className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
         <div className="flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Statistics</h2>
@@ -105,7 +105,7 @@ export default function StatisticsWorkbench() {
               onChange={(e) => setXInput(e.target.value)}
               rows={3}
               spellCheck={false}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-y"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-y"
               placeholder="e.g. 12, 15, 14, 10, 18"
             />
           </div>
@@ -118,13 +118,13 @@ export default function StatisticsWorkbench() {
               onChange={(e) => setYInput(e.target.value)}
               rows={3}
               spellCheck={false}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-y"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-y"
               placeholder="e.g. 2.1, 3.9, 6.2, 8.1"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
           {X_PRESETS.map((p) => (
             <button
               key={p.label}
@@ -133,7 +133,7 @@ export default function StatisticsWorkbench() {
                 setXInput(p.x);
                 setYInput(p.y ?? '');
               }}
-              className="px-2 py-1 text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+              className="px-2.5 sm:px-2 py-1 min-h-[40px] sm:min-h-0 text-xs sm:text-[11px] font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
             >
               {p.label}
             </button>
@@ -148,7 +148,7 @@ export default function StatisticsWorkbench() {
       ) : (
         <>
           {/* Central tendency */}
-          <section className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <section className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Central Tendency
             </h3>
@@ -171,7 +171,7 @@ export default function StatisticsWorkbench() {
           </section>
 
           {/* Dispersion */}
-          <section className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <section className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Dispersion &amp; Spread
             </h3>
@@ -188,8 +188,8 @@ export default function StatisticsWorkbench() {
             </div>
 
             {/* Percentile lookup */}
-            <div className="flex flex-wrap items-end gap-3 pt-1">
-              <div className="w-32">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-end gap-2.5 sm:gap-3 pt-1">
+              <div className="w-full sm:w-32">
                 <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
                   Percentile p
                 </label>
@@ -199,34 +199,39 @@ export default function StatisticsWorkbench() {
                   max={100}
                   value={pct}
                   onChange={(e) => setPct(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
-              <div className="px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-sm font-mono">
-                P{pct || '?'} = <span className="font-semibold">{pctValue === null ? '—' : fmt(pctValue)}</span>
+              <div className="self-end px-3 py-2 min-h-[44px] sm:min-h-0 flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-sm font-mono truncate">
+                <span>
+                  P{pct || '?'} = <span className="font-semibold">{pctValue === null ? '—' : fmt(pctValue)}</span>
+                </span>
               </div>
 
-              <div className="w-32">
+              <div className="w-full sm:w-32">
                 <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
                   z-score of value
                 </label>
                 <input
                   type="text"
+                  inputMode="decimal"
                   value={zValue}
                   onChange={(e) => setZValue(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 min-h-[44px] sm:min-h-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   placeholder="value"
                 />
               </div>
-              <div className="px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-sm font-mono">
-                z = <span className="font-semibold">{z === null ? '—' : fmt(z)}</span>
+              <div className="self-end px-3 py-2 min-h-[44px] sm:min-h-0 flex items-center rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-sm font-mono truncate">
+                <span>
+                  z = <span className="font-semibold">{z === null ? '—' : fmt(z)}</span>
+                </span>
               </div>
             </div>
           </section>
 
           {/* Regression */}
           {result.regression && (
-            <section className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+            <section className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
               <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 <LineChart className="w-3.5 h-3.5" />
                 Linear Regression (OLS)
@@ -245,7 +250,7 @@ export default function StatisticsWorkbench() {
           )}
 
           {/* Histogram */}
-          <section className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+          <section className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 Histogram
@@ -258,7 +263,7 @@ export default function StatisticsWorkbench() {
                   value={binCount}
                   onChange={(e) => setBinCount(e.target.value)}
                   placeholder="auto"
-                  className="w-20 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-20 min-h-[44px] sm:min-h-0 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-base sm:text-xs font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             </div>
@@ -267,19 +272,19 @@ export default function StatisticsWorkbench() {
 
           {/* Frequency table */}
           {freqRows.length > 0 && (
-            <section className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+            <section className="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121721] space-y-3">
               <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 <Sigma className="w-3.5 h-3.5" />
                 Frequency Table
               </h3>
               <div className="max-h-56 overflow-auto rounded-lg border border-slate-200 dark:border-slate-800">
-                <table className="w-full text-xs font-mono tabular-nums">
+                <table className="w-full min-w-[300px] text-xs font-mono tabular-nums">
                   <thead className="bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 sticky top-0">
                     <tr>
-                      <th className="px-2 py-1.5 text-left">Value</th>
-                      <th className="px-2 py-1.5 text-right">Count</th>
-                      <th className="px-2 py-1.5 text-right">Rel. freq</th>
-                      <th className="px-2 py-1.5 text-right">Cum. freq</th>
+                      <th className="px-2 py-1.5 text-left whitespace-nowrap">Value</th>
+                      <th className="px-2 py-1.5 text-right whitespace-nowrap">Count</th>
+                      <th className="px-2 py-1.5 text-right whitespace-nowrap">Rel. freq</th>
+                      <th className="px-2 py-1.5 text-right whitespace-nowrap">Cum. freq</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -311,7 +316,7 @@ function Histogram({ bins, maxCount }: { bins: HistogramBin[]; maxCount: number 
     <div className="space-y-1.5">
       {bins.map((b, i) => (
         <div key={i} className="flex items-center gap-2 text-[11px] font-mono tabular-nums">
-          <span className="w-32 shrink-0 text-slate-500 dark:text-slate-400 truncate">
+          <span className="w-24 sm:w-32 shrink-0 text-slate-500 dark:text-slate-400 truncate">
             [{fmt(b.lo)}, {fmt(b.hi)}
             {i === bins.length - 1 ? ']' : ')'}
           </span>
@@ -348,11 +353,12 @@ function Stat({
         <p className="font-mono text-sm font-semibold text-slate-900 dark:text-slate-100 break-all">{value}</p>
         <button
           type="button"
+          data-ui-only="true"
           onClick={() => onCopy(k, value)}
-          className="shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+          className="min-h-[36px] min-w-[36px] sm:min-h-0 sm:min-w-0 flex items-center justify-center shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded"
           aria-label={`Copy ${label}`}
         >
-          {copied === k ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+          {copied === k ? <Check className="w-3.5 h-3.5 sm:w-3 sm:h-3" /> : <Copy className="w-3.5 h-3.5 sm:w-3 sm:h-3" />}
         </button>
       </div>
     </div>

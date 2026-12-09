@@ -18,6 +18,7 @@ import {
   formatNumber,
 } from '@/lib/math-engine';
 import type { AngleMode } from '@/lib/types';
+import { recordCalculatorOperation } from './VisitorCounter';
 
 export interface PlotFunctionItem {
   id: string;
@@ -128,6 +129,15 @@ export default function FunctionGrapher({
     startClientX: number;
     startClientY: number;
     startBounds: ViewportBounds;
+  } | null>(null);
+  const activePointersRef = useRef<Map<number, { clientX: number; clientY: number }>>(
+    new Map()
+  );
+  const pinchRef = useRef<{
+    startDist: number;
+    startBounds: ViewportBounds;
+    centerX: number;
+    centerY: number;
   } | null>(null);
 
   const compiledFunctions = useMemo(() => {
@@ -295,6 +305,7 @@ export default function FunctionGrapher({
   }, [probeNumericX, compiledFunctions]);
 
   const zoomAt = (factor: number, centerX?: number, centerY?: number) => {
+    recordCalculatorOperation();
     setBounds((prev) => {
       const cx = centerX ?? (prev.xMin + prev.xMax) / 2;
       const cy = centerY ?? (prev.yMin + prev.yMax) / 2;
@@ -313,24 +324,93 @@ export default function FunctionGrapher({
   };
 
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
-    dragRef.current = {
-      startClientX: e.clientX,
-      startClientY: e.clientY,
-      startBounds: bounds,
-    };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+    activePointersRef.current.set(e.pointerId, {
+      clientX: e.clientX,
+      clientY: e.clientY,
+    });
+
+    if (activePointersRef.current.size === 2) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].clientX - pts[0].clientX, pts[1].clientY - pts[0].clientY);
+      const svg = svgRef.current;
+      if (svg && dist > 4) {
+        const rect = svg.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const midClientX = (pts[0].clientX + pts[1].clientX) / 2;
+        const midClientY = (pts[0].clientY + pts[1].clientY) / 2;
+        const relX = (midClientX - rect.left) / rect.width;
+        const relY = (midClientY - rect.top) / rect.height;
+        dragRef.current = null;
+        pinchRef.current = {
+          startDist: dist,
+          startBounds: bounds,
+          centerX: bounds.xMin + relX * (bounds.xMax - bounds.xMin),
+          centerY: bounds.yMax - relY * (bounds.yMax - bounds.yMin),
+        };
+      }
+      return;
+    }
+
+    if (activePointersRef.current.size === 1) {
+      pinchRef.current = null;
+      dragRef.current = {
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startBounds: bounds,
+      };
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const svg = svgRef.current;
     if (!svg) return;
     const rect = svg.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    if (activePointersRef.current.has(e.pointerId)) {
+      activePointersRef.current.set(e.pointerId, {
+        clientX: e.clientX,
+        clientY: e.clientY,
+      });
+    }
+
+    if (pinchRef.current && activePointersRef.current.size >= 2) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].clientX - pts[0].clientX, pts[1].clientY - pts[0].clientY);
+      if (dist > 4) {
+        const sb = pinchRef.current.startBounds;
+        const factor = pinchRef.current.startDist / dist;
+        const nextXMin = pinchRef.current.centerX + (sb.xMin - pinchRef.current.centerX) * factor;
+        const nextXMax = pinchRef.current.centerX + (sb.xMax - pinchRef.current.centerX) * factor;
+        const nextYMin = pinchRef.current.centerY + (sb.yMin - pinchRef.current.centerY) * factor;
+        const nextYMax = pinchRef.current.centerY + (sb.yMax - pinchRef.current.centerY) * factor;
+        if (nextXMax - nextXMin >= 1e-4 && nextXMax - nextXMin <= 1e6) {
+          recordCalculatorOperation();
+          setBounds({
+            xMin: cleanFloat(nextXMin),
+            xMax: cleanFloat(nextXMax),
+            yMin: cleanFloat(nextYMin),
+            yMax: cleanFloat(nextYMax),
+          });
+        }
+      }
+      return;
+    }
+
     const relX = (e.clientX - rect.left) / rect.width;
     const relY = (e.clientY - rect.top) / rect.height;
 
     if (dragRef.current) {
       const dxPixels = e.clientX - dragRef.current.startClientX;
       const dyPixels = e.clientY - dragRef.current.startClientY;
+      if (Math.abs(dxPixels) > 2 || Math.abs(dyPixels) > 2) {
+        recordCalculatorOperation();
+      }
       const sb = dragRef.current.startBounds;
       const dxMath = (dxPixels / rect.width) * (sb.xMax - sb.xMin);
       const dyMath = (dyPixels / rect.height) * (sb.yMax - sb.yMin);
@@ -353,13 +433,24 @@ export default function FunctionGrapher({
   };
 
   const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (dragRef.current) {
-      dragRef.current = null;
-      try {
-        e.currentTarget.releasePointerCapture(e.pointerId);
-      } catch {
-        // ignore
+    activePointersRef.current.delete(e.pointerId);
+    if (pinchRef.current && activePointersRef.current.size < 2) {
+      pinchRef.current = null;
+      if (activePointersRef.current.size === 1) {
+        const remaining = Array.from(activePointersRef.current.values())[0];
+        dragRef.current = {
+          startClientX: remaining.clientX,
+          startClientY: remaining.clientY,
+          startBounds: bounds,
+        };
       }
+    } else if (activePointersRef.current.size === 0) {
+      dragRef.current = null;
+    }
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // ignore
     }
   };
 
@@ -368,6 +459,7 @@ export default function FunctionGrapher({
     const svg = svgRef.current;
     if (!svg) return;
     const rect = svg.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
     const relX = (e.clientX - rect.left) / rect.width;
     const relY = (e.clientY - rect.top) / rect.height;
     const cx = bounds.xMin + relX * (bounds.xMax - bounds.xMin);
@@ -437,7 +529,7 @@ export default function FunctionGrapher({
     >
       {/* Top Toolbar: Angle Mode, Presets, View Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 max-w-full">
           <div
             role="group"
             aria-label="Grapher angle mode"
@@ -448,7 +540,7 @@ export default function FunctionGrapher({
                 key={mode}
                 type="button"
                 onClick={() => onChangeAngleMode(mode)}
-                className={`px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1 min-h-[44px] sm:min-h-0 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   angleMode === mode
                     ? 'bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-400 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -459,13 +551,13 @@ export default function FunctionGrapher({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="flex sm:flex-wrap items-center gap-1.5 sm:gap-1 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
             {PRESETS.map((p) => (
               <button
                 key={p.label}
                 type="button"
                 onClick={() => handleApplyPreset(p.exprs)}
-                className="px-2 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-2 py-1 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
               >
                 {p.label}
               </button>
@@ -479,7 +571,7 @@ export default function FunctionGrapher({
             onClick={() => zoomAt(0.75)}
             title="Zoom in"
             aria-label="Zoom in"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
@@ -488,7 +580,7 @@ export default function FunctionGrapher({
             onClick={() => zoomAt(1.33)}
             title="Zoom out"
             aria-label="Zoom out"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
@@ -496,7 +588,7 @@ export default function FunctionGrapher({
             type="button"
             onClick={() => setBounds(DEFAULT_BOUNDS)}
             title="Reset viewport (-10 to 10)"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-3 sm:px-2.5 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -508,80 +600,84 @@ export default function FunctionGrapher({
       <div className="space-y-2">
         <div className="space-y-1.5">
           {compiledFunctions.map((fn, idx) => (
-            <div
-              key={fn.id}
-              className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 focus-within:border-amber-500"
-            >
-              <span
-                className="w-2.5 h-2.5 rounded-xs shrink-0"
-                style={{ backgroundColor: fn.color }}
-                aria-hidden="true"
-              />
-              <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
-                f{idx + 1}(x) =
-              </span>
-              <input
-                type="text"
-                value={fn.expression}
-                onFocus={() => setActiveInputId(fn.id)}
-                onChange={(e) =>
-                  onChangeFunctions(
-                    functions.map((item) =>
-                      item.id === fn.id
-                        ? { ...item, expression: e.target.value }
-                        : item
-                    )
-                  )
-                }
-                placeholder="e.g. x^2 - 2x - 3 or sin(x)"
-                aria-label={`Function f${idx + 1}(x)`}
-                spellCheck={false}
-                autoComplete="off"
-                className="flex-1 min-w-0 bg-transparent font-mono text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
-              />
-
-              {fn.compiled.error && fn.expression.trim() && (
-                <span className="text-[11px] font-mono text-rose-600 dark:text-rose-400 truncate max-w-[160px] shrink-0">
-                  {fn.compiled.error}
+            <div key={fn.id} className="space-y-1">
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 focus-within:border-amber-500">
+                <span
+                  className="w-2.5 h-2.5 rounded-xs shrink-0"
+                  style={{ backgroundColor: fn.color }}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                  f{idx + 1}(x) =
                 </span>
-              )}
-
-              <button
-                type="button"
-                onClick={() =>
-                  onChangeFunctions(
-                    functions.map((item) =>
-                      item.id === fn.id
-                        ? { ...item, visible: !item.visible }
-                        : item
+                <input
+                  type="text"
+                  value={fn.expression}
+                  onFocus={() => setActiveInputId(fn.id)}
+                  onChange={(e) =>
+                    onChangeFunctions(
+                      functions.map((item) =>
+                        item.id === fn.id
+                          ? { ...item, expression: e.target.value }
+                          : item
+                      )
                     )
-                  )
-                }
-                title={fn.visible ? 'Hide curve' : 'Show curve'}
-                aria-label={fn.visible ? 'Hide curve' : 'Show curve'}
-                className="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 shrink-0"
-              >
-                {fn.visible ? (
-                  <Eye className="w-3.5 h-3.5" />
-                ) : (
-                  <EyeOff className="w-3.5 h-3.5 opacity-50" />
-                )}
-              </button>
+                  }
+                  placeholder="e.g. x^2 - 2x - 3 or sin(x)"
+                  aria-label={`Function f${idx + 1}(x)`}
+                  spellCheck={false}
+                  autoComplete="off"
+                  className="flex-1 min-w-0 min-h-[40px] sm:min-h-0 bg-transparent font-mono text-base sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
+                />
 
-              {functions.length > 1 && (
+                {fn.compiled.error && fn.expression.trim() && (
+                  <span className="hidden sm:inline text-[11px] font-mono text-rose-600 dark:text-rose-400 truncate max-w-[160px] shrink-0">
+                    {fn.compiled.error}
+                  </span>
+                )}
+
                 <button
                   type="button"
                   onClick={() =>
                     onChangeFunctions(
-                      functions.filter((item) => item.id !== fn.id)
+                      functions.map((item) =>
+                        item.id === fn.id
+                          ? { ...item, visible: !item.visible }
+                          : item
+                      )
                     )
                   }
-                  title="Remove function"
-                  aria-label="Remove function"
-                  className="p-1 rounded text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 shrink-0"
+                  title={fn.visible ? 'Hide curve' : 'Show curve'}
+                  aria-label={fn.visible ? 'Hide curve' : 'Show curve'}
+                  className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 shrink-0"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  {fn.visible ? (
+                    <Eye className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                  ) : (
+                    <EyeOff className="w-4 h-4 sm:w-3.5 sm:h-3.5 opacity-50" />
+                  )}
                 </button>
+
+                {functions.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onChangeFunctions(
+                        functions.filter((item) => item.id !== fn.id)
+                      )
+                    }
+                    title="Remove function"
+                    aria-label="Remove function"
+                    className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1 rounded text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 shrink-0"
+                  >
+                    <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                  </button>
+                )}
+              </div>
+              {fn.compiled.error && fn.expression.trim() && (
+                <p className="sm:hidden px-2 text-xs font-mono text-rose-600 dark:text-rose-400">
+                  {fn.compiled.error}
+                </p>
               )}
             </div>
           ))}
@@ -589,7 +685,7 @@ export default function FunctionGrapher({
 
         {/* Quick Math Symbols & Add Function */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1">
+          <div className="flex sm:flex-wrap items-center gap-1 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
             {[
               { label: 'x', insert: 'x' },
               { label: 'x²', insert: '^2' },
@@ -607,7 +703,7 @@ export default function FunctionGrapher({
                 key={chip.label}
                 type="button"
                 onClick={() => handleInsertSyntax(chip.insert)}
-                className="px-2 py-1 text-xs font-mono rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors"
+                className="px-2.5 sm:px-2 py-1 min-h-[40px] sm:min-h-0 text-xs font-mono rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-amber-500 hover:text-amber-700 dark:hover:text-amber-400 transition-colors shrink-0"
               >
                 {chip.label}
               </button>
@@ -618,7 +714,7 @@ export default function FunctionGrapher({
             type="button"
             onClick={handleAddFunction}
             disabled={functions.length >= 4}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-3 sm:px-2.5 py-1.5 sm:py-1 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add f(x)</span>
@@ -634,12 +730,15 @@ export default function FunctionGrapher({
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           onPointerLeave={() => {
+            activePointersRef.current.clear();
+            pinchRef.current = null;
             dragRef.current = null;
             setHoverScreen(null);
           }}
           onWheel={handleWheel}
-          className="w-full h-[320px] sm:h-[400px] block cursor-crosshair touch-none"
+          className="w-full aspect-[800/460] max-h-[460px] block cursor-crosshair touch-none"
           role="img"
           aria-label="Cartesian coordinate plane plotting functions"
         >
@@ -821,7 +920,10 @@ export default function FunctionGrapher({
               </>
             ) : (
               <span className="text-slate-500 dark:text-slate-400">
-                Drag to pan · Scroll to zoom · Hover to inspect coordinates
+                <span className="sm:hidden">Drag to pan · Pinch or +/- to zoom</span>
+                <span className="hidden sm:inline">
+                  Drag to pan · Scroll to zoom · Hover to inspect coordinates
+                </span>
               </span>
             )}
           </div>
@@ -853,7 +955,7 @@ export default function FunctionGrapher({
                   !probeEvaluations[0] ||
                   probeEvaluations[0].y === null
                 }
-                className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline disabled:opacity-40"
+                className="inline-flex items-center gap-1 min-h-[40px] sm:min-h-0 px-2 sm:px-0 text-xs font-medium text-amber-700 dark:text-amber-400 hover:underline disabled:opacity-40"
               >
                 {loggedProbe ? (
                   <>
@@ -870,7 +972,7 @@ export default function FunctionGrapher({
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
               x =
             </span>
@@ -880,9 +982,9 @@ export default function FunctionGrapher({
               inputMode="decimal"
               value={probeXInput}
               onChange={(e) => setProbeXInput(e.target.value)}
-              className="w-28 px-2.5 py-1 text-xs font-mono tabular-nums bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
+              className="w-28 min-h-[44px] sm:min-h-0 px-2.5 py-1 text-base sm:text-xs font-mono tabular-nums bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-700 rounded text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
             />
-            <div className="flex-1 flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
+            <div className="flex-1 flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums min-w-0">
               {probeEvaluations.map((ev, idx) => (
                 <span key={ev.id} className="text-slate-700 dark:text-slate-200">
                   f{idx + 1} ={' '}

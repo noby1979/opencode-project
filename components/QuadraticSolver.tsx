@@ -164,13 +164,13 @@ export default function QuadraticSolver({
     >
       {/* Presets & Equation Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
           {PRESETS.map((p) => (
             <button
               key={p.label}
               type="button"
               onClick={() => onChangeState({ a: p.a, b: p.b, c: p.c })}
-              className="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
+              className="px-2.5 py-1 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
             >
               {p.label}
             </button>
@@ -226,7 +226,7 @@ export default function QuadraticSolver({
         <>
           {/* Formatted Equation & Classification Banner */}
           <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1 min-w-0">
+            <div className="space-y-1 min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
                 <span className="text-amber-700 dark:text-amber-400 font-medium">
                   {parsed.natureLabel}
@@ -238,16 +238,16 @@ export default function QuadraticSolver({
                   </>
                 )}
               </div>
-              <p className="font-mono tabular-nums text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-100 truncate">
+              <p className="font-mono tabular-nums text-xl sm:text-2xl font-semibold text-slate-900 dark:text-slate-100 break-words">
                 {parsed.equationDisplay}
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleGraphEquation}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0"
               >
                 <LineChart className="w-3.5 h-3.5" />
                 <span>Open in Grapher</span>
@@ -256,7 +256,7 @@ export default function QuadraticSolver({
               <button
                 type="button"
                 onClick={handleLog}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap shrink-0"
               >
                 {logged ? (
                   <>
@@ -297,27 +297,30 @@ export default function QuadraticSolver({
                           key={label}
                           className="flex items-center justify-between gap-2 p-2.5 rounded-md bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800"
                         >
-                          <div className="font-mono tabular-nums text-lg font-semibold text-amber-700 dark:text-amber-400">
+                          <div className="font-mono tabular-nums text-lg font-semibold text-amber-700 dark:text-amber-400 min-w-0 break-all">
                             <span className="text-xs text-slate-500 dark:text-slate-400 mr-2">
                               {label} =
                             </span>
                             {rootStr}
                           </div>
 
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-1 shrink-0">
                             <button
                               type="button"
                               onClick={() => onSendToCalculator(root)}
                               title="Use root in Calculator"
-                              className="p-1.5 rounded text-slate-500 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              aria-label={`Use ${label} in Calculator`}
+                              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded text-slate-500 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                             >
                               <Calculator className="w-3.5 h-3.5" />
                             </button>
                             <button
                               type="button"
+                              data-ui-only="true"
                               onClick={() => handleCopy(label, rootStr)}
                               title="Copy root"
-                              className="p-1.5 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              aria-label={`Copy ${label} root`}
+                              className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
                             >
                               {copiedKey === label ? (
                                 <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -340,7 +343,7 @@ export default function QuadraticSolver({
                           key={label}
                           className="flex items-center justify-between gap-2 p-2.5 rounded-md bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800"
                         >
-                          <div className="font-mono tabular-nums text-base sm:text-lg font-semibold text-amber-700 dark:text-amber-400">
+                          <div className="font-mono tabular-nums text-base sm:text-lg font-semibold text-amber-700 dark:text-amber-400 min-w-0 break-all">
                             <span className="text-xs text-slate-500 dark:text-slate-400 mr-2">
                               {label} =
                             </span>
@@ -348,9 +351,11 @@ export default function QuadraticSolver({
                           </div>
                           <button
                             type="button"
+                            data-ui-only="true"
                             onClick={() => handleCopy(label, str)}
                             title="Copy complex root"
-                            className="p-1.5 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            aria-label={`Copy ${label} complex root`}
+                            className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
                           >
                             {copiedKey === label ? (
                               <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -432,11 +437,18 @@ export default function QuadraticSolver({
                 <span>
                   {hoverX !== null
                     ? `(${cleanFloat(hoverX).toFixed(2)}, ${cleanFloat(parsed.a * hoverX * hoverX + parsed.b * hoverX + parsed.c).toFixed(2)})`
-                    : 'Hover curve to probe'}
+                    : 'Tap/hover curve to probe'}
                 </span>
               </div>
               <svg
                 viewBox={`0 0 ${MINI_W} ${MINI_H}`}
+                onPointerDown={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const relX = (e.clientX - rect.left) / rect.width;
+                  setHoverX(
+                    plotFrame.xMin + relX * (plotFrame.xMax - plotFrame.xMin)
+                  );
+                }}
                 onPointerMove={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const relX = (e.clientX - rect.left) / rect.width;
@@ -445,7 +457,7 @@ export default function QuadraticSolver({
                   );
                 }}
                 onPointerLeave={() => setHoverX(null)}
-                className="w-full flex-1 min-h-[220px] block cursor-crosshair"
+                className="w-full aspect-[420/260] block cursor-crosshair touch-none"
                 role="img"
                 aria-label="Parabola plot of quadratic equation"
               >

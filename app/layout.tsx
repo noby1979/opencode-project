@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -16,13 +16,23 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFC' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0E14' },
+  ],
+};
+
 export const metadata: Metadata = {
   title: 'Calibra — Precision Scientific Calculator & Unit Workbench',
   description:
     'Precision scientific calculator, multi-category unit converter, and persistent calculation tape.',
   icons: {
-    icon: [{ url: '/lion-logo.jpg', type: 'image/jpeg' }],
-    shortcut: '/lion-logo.jpg',
+    icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+    shortcut: '/favicon.ico',
     apple: '/lion-logo.jpg',
   },
   openGraph: {

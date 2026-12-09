@@ -24,82 +24,36 @@ let sharedCount: number | null = null;
 let listenerCount = 0;
 let unsubscribeFirestore: (() => void) | null = null;
 let cleanupTimer: ReturnType<typeof setTimeout> | null = null;
-let visitSyncStarted = false;
+let visitRecorded = false;
+let visitInFlight = false;
 const subscribers = new Set<() => void>();
 
 function notifySubscribers() {
   subscribers.forEach((cb) => cb());
 }
 
-function ensureSharedListener() {
-  if (typeof window === 'undefined') return;
+function isAlreadyCountedInSession(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.sessionStorage.getItem(SESSION_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
-  if (cleanupTimer !== null) {
-    clearTimeout(cleanupTimer);
-    cleanupTimer = null;
+export function recordCalculatorOperation(): void {
+  if (typeof window === 'undefined') return;
+  if (visitRecorded || visitInFlight) return;
+  if (isAlreadyCountedInSession()) {
+    visitRecorded = true;
+    return;
   }
 
+  visitInFlight = true;
   void testConnection();
   const visitorRef = doc(db, 'metrics', 'visitors');
 
-  if (!unsubscribeFirestore) {
-    unsubscribeFirestore = onSnapshot(
-      visitorRef,
-      (snapshot) => {
-        if (snapshot.exists()) {
-          const data = snapshot.data();
-          if (typeof data?.count === 'number' && Number.isFinite(data.count)) {
-            sharedCount = data.count;
-            notifySubscribers();
-          }
-        }
-      },
-      (error) => {
-        if (isPermissionDeniedError(error)) {
-          try {
-            handleFirestoreError(error, OperationType.GET, VISITOR_DOC_PATH);
-          } catch {
-            // Keep UI functional if rules reject read
-          }
-        }
-      }
-    );
-  }
-
-  if (visitSyncStarted) return;
-  visitSyncStarted = true;
-
-  const recordOrFetchVisit = async () => {
-    let alreadyCounted = false;
-    try {
-      alreadyCounted =
-        window.sessionStorage.getItem(SESSION_STORAGE_KEY) === '1';
-    } catch {
-      // sessionStorage may be blocked in restricted contexts
-    }
-
-    if (alreadyCounted) {
-      try {
-        const snap = await getDoc(visitorRef);
-        if (snap.exists()) {
-          const data = snap.data();
-          if (typeof data?.count === 'number' && Number.isFinite(data.count)) {
-            sharedCount = data.count;
-            notifySubscribers();
-          }
-        }
-      } catch (error) {
-        if (isPermissionDeniedError(error)) {
-          try {
-            handleFirestoreError(error, OperationType.GET, VISITOR_DOC_PATH);
-          } catch {
-            // Graceful fallback
-          }
-        }
-      }
-      return;
-    }
-
+  void (async () => {
     try {
       const nextValue = await runTransaction(db, async (tx) => {
         const snap = await tx.get(visitorRef);
@@ -124,6 +78,7 @@ function ensureSharedListener() {
         return nextCount;
       });
 
+      visitRecorded = true;
       sharedCount = nextValue;
       notifySubscribers();
 
@@ -134,6 +89,7 @@ function ensureSharedListener() {
       }
     } catch (error) {
       if (isPermissionDeniedError(error)) {
+        visitRecorded = true;
         try {
           handleFirestoreError(error, OperationType.WRITE, VISITOR_DOC_PATH);
         } catch {
@@ -154,10 +110,49 @@ function ensureSharedListener() {
           // ignore offline read errors
         }
       }
+    } finally {
+      visitInFlight = false;
     }
-  };
+  })();
+}
 
-  void recordOrFetchVisit();
+function ensureSharedListener() {
+  if (typeof window === 'undefined') return;
+
+  if (cleanupTimer !== null) {
+    clearTimeout(cleanupTimer);
+    cleanupTimer = null;
+  }
+
+  void testConnection();
+  const visitorRef = doc(db, 'metrics', 'visitors');
+
+  if (!unsubscribeFirestore) {
+    unsubscribeFirestore = onSnapshot(
+      visitorRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          const data = snapshot.data();
+          if (typeof data?.count === 'number' && Number.isFinite(data.count)) {
+            sharedCount = data.count;
+            notifySubscribers();
+          }
+        } else {
+          sharedCount = 0;
+          notifySubscribers();
+        }
+      },
+      (error) => {
+        if (isPermissionDeniedError(error)) {
+          try {
+            handleFirestoreError(error, OperationType.GET, VISITOR_DOC_PATH);
+          } catch {
+            // Keep UI functional if rules reject read
+          }
+        }
+      }
+    );
+  }
 }
 
 export default function VisitorCounter({

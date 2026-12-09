@@ -264,6 +264,28 @@ export default function ScientificCalculator({
     return approximateFraction(target);
   }, [displayedNumber, livePreview]);
 
+  function restoreFocusIfDesktop(input: HTMLInputElement | null, pos?: number) {
+    if (!input) return;
+    const isCoarsePointer =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches;
+    if (isCoarsePointer && document.activeElement !== input) {
+      return;
+    }
+    requestAnimationFrame(() => {
+      if (!input.isConnected) return;
+      input.focus();
+      if (pos !== undefined) {
+        try {
+          input.setSelectionRange(pos, pos);
+        } catch {
+          // ignore selection errors
+        }
+      }
+    });
+  }
+
   function insertTokenAtCursor(token: string, replaceIfEvaluated = false) {
     setErrorMsg(null);
     const input = inputRef.current;
@@ -271,10 +293,7 @@ export default function ScientificCalculator({
     if (justEvaluated && replaceIfEvaluated) {
       setJustEvaluated(false);
       onChangeExpression(token);
-      requestAnimationFrame(() => {
-        input?.focus();
-        input?.setSelectionRange(token.length, token.length);
-      });
+      restoreFocusIfDesktop(input, token.length);
       return;
     }
 
@@ -292,10 +311,7 @@ export default function ScientificCalculator({
     const next = expression.slice(0, start) + token + expression.slice(end);
     onChangeExpression(next);
     const nextPos = start + token.length;
-    requestAnimationFrame(() => {
-      input.focus();
-      input.setSelectionRange(nextPos, nextPos);
-    });
+    restoreFocusIfDesktop(input, nextPos);
   }
 
   function handleKeypadInsert(token: string, isDigitOrPrefix = false) {
@@ -320,10 +336,7 @@ export default function ScientificCalculator({
       setErrorMsg(null);
       const next = baseStr + token;
       onChangeExpression(next);
-      requestAnimationFrame(() => {
-        inputRef.current?.focus();
-        inputRef.current?.setSelectionRange(next.length, next.length);
-      });
+      restoreFocusIfDesktop(inputRef.current, next.length);
       return;
     }
 
@@ -370,19 +383,13 @@ export default function ScientificCalculator({
     if (start !== end) {
       const next = expression.slice(0, start) + expression.slice(end);
       onChangeExpression(next);
-      requestAnimationFrame(() => {
-        input.focus();
-        input.setSelectionRange(start, start);
-      });
+      restoreFocusIfDesktop(input, start);
       return;
     }
     if (start === 0) return;
     const next = expression.slice(0, start - 1) + expression.slice(start);
     onChangeExpression(next);
-    requestAnimationFrame(() => {
-      input.focus();
-      input.setSelectionRange(start - 1, start - 1);
-    });
+    restoreFocusIfDesktop(input, start - 1);
   }
 
   function handleClearAll() {
@@ -390,14 +397,14 @@ export default function ScientificCalculator({
     setResultValue(null);
     setErrorMsg(null);
     setJustEvaluated(false);
-    inputRef.current?.focus();
+    restoreFocusIfDesktop(inputRef.current);
   }
 
   function handleClearEntry() {
     onChangeExpression('');
     setErrorMsg(null);
     setJustEvaluated(false);
-    inputRef.current?.focus();
+    restoreFocusIfDesktop(inputRef.current);
   }
 
   function handleToggleSign() {
@@ -461,11 +468,11 @@ export default function ScientificCalculator({
   return (
     <section
       aria-label="Scientific Calculator"
-      className="bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-4"
+      className="bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-5 space-y-3.5 sm:space-y-4"
     >
       {/* Instrument Control Ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Angle Unit Segmented Control */}
           <div
             role="group"
@@ -477,7 +484,7 @@ export default function ScientificCalculator({
                 key={mode}
                 type="button"
                 onClick={() => onChangeAngleMode(mode)}
-                className={`px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] sm:min-h-0 px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   angleMode === mode
                     ? 'bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-400 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -499,7 +506,7 @@ export default function ScientificCalculator({
                 key={mode}
                 type="button"
                 onClick={() => onChangeNotationMode(mode)}
-                className={`px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] sm:min-h-0 px-2.5 py-1 text-xs font-mono font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   notationMode === mode
                     ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -511,12 +518,12 @@ export default function ScientificCalculator({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setIsSecond((s) => !s)}
             aria-pressed={isSecond}
-            className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs font-mono font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               isSecond
                 ? 'bg-amber-600 border-amber-600 text-white'
                 : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600'
@@ -527,9 +534,10 @@ export default function ScientificCalculator({
 
           <button
             type="button"
+            data-ui-only="true"
             onClick={() => setShowSteps((s) => !s)}
             aria-pressed={showSteps}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               showSteps
                 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-500/50 text-amber-800 dark:text-amber-300'
                 : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -541,9 +549,10 @@ export default function ScientificCalculator({
 
           <button
             type="button"
+            data-ui-only="true"
             onClick={() => setShowFunctionsBar((f) => !f)}
             aria-expanded={showFunctionsBar}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               showFunctionsBar
                 ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-500/50 text-amber-800 dark:text-amber-300'
                 : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -560,9 +569,10 @@ export default function ScientificCalculator({
 
           <button
             type="button"
+            data-ui-only="true"
             onClick={() => setShowConstantsBar((c) => !c)}
             aria-expanded={showConstantsBar}
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
           >
             <span>Constants</span>
             {showConstantsBar ? (
@@ -577,9 +587,9 @@ export default function ScientificCalculator({
       {/* Collapsible Advanced Functions Strip */}
       {showFunctionsBar && (
         <div className="p-3 bg-slate-50 dark:bg-[#0D1119] border border-slate-200 dark:border-slate-800 rounded-lg space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
             <span>Special, Probability, Hyperbolic+ & Discrete Functions</span>
-            <span>Click to insert at cursor</span>
+            <span>Tap to insert at cursor</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-1.5">
             {ADVANCED_FUNCTION_CATALOG.map((fn) => (
@@ -588,7 +598,7 @@ export default function ScientificCalculator({
                 type="button"
                 onClick={() => handleKeypadInsert(fn.insert, false)}
                 title={`${fn.signature} — ${fn.description}`}
-                className="flex flex-col items-start px-2.5 py-1.5 text-left rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500 transition-colors"
+                className="min-h-[44px] sm:min-h-0 flex flex-col justify-center items-start px-2.5 py-1.5 text-left rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500 transition-colors"
               >
                 <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400 truncate w-full">
                   {fn.signature}
@@ -611,7 +621,7 @@ export default function ScientificCalculator({
               type="button"
               onClick={() => handleKeypadInsert(c.token, true)}
               title={`${c.name} (${c.value} ${c.unit})`}
-              className="flex items-center justify-between px-2.5 py-1.5 text-left rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500 transition-colors"
+              className="min-h-[44px] sm:min-h-0 flex items-center justify-between px-2.5 py-1.5 text-left rounded-md border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500 transition-colors"
             >
               <span className="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">
                 {c.symbol}
@@ -671,13 +681,14 @@ export default function ScientificCalculator({
         </div>
 
         {/* Primary Result / Live Preview / Error */}
-        <div className="pt-1 border-t border-slate-200/80 dark:border-slate-800/80 flex items-end justify-between gap-3 min-h-[48px]">
-          <div className="flex items-center gap-1.5 shrink-0">
+        <div className="pt-1 border-t border-slate-200/80 dark:border-slate-800/80 flex items-end justify-between gap-2 sm:gap-3 min-h-[48px]">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               type="button"
+              data-ui-only="true"
               onClick={handleCopyResult}
               title="Copy result"
-              className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1 min-h-[44px] sm:min-h-0 px-2.5 sm:px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded transition-colors whitespace-nowrap shrink-0"
             >
               {copied ? (
                 <>
@@ -696,27 +707,27 @@ export default function ScientificCalculator({
               type="button"
               onClick={() => onSendToConverter(activeNumericForActions)}
               title="Send current value to Unit Converter"
-              className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 rounded transition-colors whitespace-nowrap shrink-0"
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Convert</span>
             </button>
           </div>
 
-          <div className="text-right min-w-0 flex-1">
+          <div className="text-right min-w-0 flex-1 overflow-x-auto no-scrollbar">
             {errorMsg ? (
               <p
                 role="alert"
-                className="font-mono text-sm sm:text-base font-medium text-rose-600 dark:text-rose-400 truncate"
+                className="font-mono text-sm sm:text-base font-medium text-rose-600 dark:text-rose-400"
               >
                 {errorMsg}
               </p>
             ) : displayedNumber !== null ? (
-              <p className="font-mono tabular-nums text-2xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-50 truncate">
+              <p className="font-mono tabular-nums text-2xl sm:text-4xl font-semibold text-slate-900 dark:text-slate-50 whitespace-nowrap">
                 {formatNumber(displayedNumber, notationMode)}
               </p>
             ) : livePreview !== null ? (
-              <p className="font-mono tabular-nums text-xl sm:text-2xl font-medium text-slate-500 dark:text-slate-400 truncate">
+              <p className="font-mono tabular-nums text-xl sm:text-2xl font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
                 = {formatNumber(livePreview, notationMode)}
               </p>
             ) : (
@@ -744,7 +755,7 @@ export default function ScientificCalculator({
             type="button"
             onClick={() => handleMemory(m.id)}
             title={m.title}
-            className="h-9 text-xs font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all"
+            className="min-h-[44px] sm:min-h-0 sm:h-9 text-xs font-mono font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all"
           >
             {m.id}
           </button>
@@ -753,25 +764,32 @@ export default function ScientificCalculator({
           type="button"
           onClick={() => handleKeypadInsert('ANS', true)}
           title="Insert previous answer (ANS)"
-          className="h-9 text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-amber-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all"
+          className="min-h-[44px] sm:min-h-0 sm:h-9 text-xs font-mono font-semibold rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-amber-700 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-[0.98] transition-all"
         >
           ANS
         </button>
       </div>
 
       {/* Mobile Toggle for Scientific Keys */}
-      <div className="flex md:hidden items-center justify-between">
-        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+      <button
+        type="button"
+        data-ui-only="true"
+        onClick={() => setShowSciOnMobile((v) => !v)}
+        aria-expanded={showSciOnMobile}
+        className="w-full flex md:hidden items-center justify-between min-h-[44px] px-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 text-xs font-medium"
+      >
+        <span className="text-slate-600 dark:text-slate-300">
           Scientific Functions
         </span>
-        <button
-          type="button"
-          onClick={() => setShowSciOnMobile((v) => !v)}
-          className="text-xs font-medium text-amber-600 dark:text-amber-400"
-        >
-          {showSciOnMobile ? 'Hide' : 'Show'}
-        </button>
-      </div>
+        <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-semibold">
+          <span>{showSciOnMobile ? 'Hide' : 'Show'}</span>
+          {showSciOnMobile ? (
+            <ChevronUp className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5" />
+          )}
+        </span>
+      </button>
 
       {/* Main Ergonomic Keypad Grid: 5-col Scientific + 4-col Numeric/Operators */}
       <div className="grid grid-cols-1 md:grid-cols-9 gap-3">
@@ -791,7 +809,7 @@ export default function ScientificCalculator({
                 type="button"
                 title={title}
                 onClick={() => handleKeypadInsert(insert, false)}
-                className={`min-h-[46px] px-1.5 text-xs sm:text-[13px] font-mono font-medium rounded-lg border transition-all active:scale-[0.98] whitespace-nowrap overflow-hidden text-ellipsis focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                className={`min-h-[46px] px-1 sm:px-1.5 text-[11px] sm:text-[13px] font-mono font-medium rounded-lg border transition-all active:scale-[0.98] whitespace-nowrap overflow-hidden text-ellipsis focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                   isSecond && k.shiftLabel
                     ? 'border-amber-500/40 bg-amber-50/70 dark:bg-amber-950/25 text-amber-800 dark:text-amber-300 hover:bg-amber-100/80 dark:hover:bg-amber-950/40'
                     : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#171D29] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#1E2636]'

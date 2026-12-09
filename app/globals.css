@@ -9,6 +9,7 @@
 @layer base {
   html {
     color-scheme: light;
+    overflow-x: clip;
   }
   html.dark {
     color-scheme: dark;
@@ -17,7 +18,28 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
+  button,
+  [role="button"],
+  select {
+    touch-action: manipulation;
+  }
+}
+
+/* Safe-area bottom padding for fixed mobile navigation */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hide scrollbars on horizontal touch strips while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Subtle calibrated scrollbars for history tape and comparison matrix */

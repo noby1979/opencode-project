@@ -201,22 +201,23 @@ export default function AlgebraSolver({
         <div
           role="tablist"
           aria-label="Algebra solver tools"
-          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
+          className="inline-flex items-center p-0.5 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg max-w-full overflow-x-auto no-scrollbar"
         >
           {(
             [
-              { id: 'equation', label: 'Equation Solver (LHS = RHS)' },
-              { id: 'quadratic', label: 'Quadratic (ax² + bx + c)' },
-              { id: 'system', label: 'Linear Systems (2×2 / 3×3)' },
+              { id: 'equation', label: 'Equation Solver' },
+              { id: 'quadratic', label: 'Quadratic (ax²+bx+c)' },
+              { id: 'system', label: 'Systems (2×2 / 3×3)' },
             ] as const
           ).map((tab) => (
             <button
               key={tab.id}
               type="button"
+              data-ui-only="true"
               role="tab"
               aria-selected={subMode === tab.id}
               onClick={() => onChangeSubMode(tab.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 subMode === tab.id
                   ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -234,7 +235,7 @@ export default function AlgebraSolver({
                 key={m}
                 type="button"
                 onClick={() => onChangeAngleMode(m)}
-                className={`px-2 py-1 text-[11px] font-mono rounded transition-colors ${
+                className={`px-2.5 sm:px-2 py-1 min-h-[40px] sm:min-h-0 text-xs sm:text-[11px] font-mono rounded transition-colors ${
                   angleMode === m
                     ? 'bg-amber-600 text-white'
                     : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -253,13 +254,13 @@ export default function AlgebraSolver({
           aria-label="General Algebra Equation Solver"
           className="bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5 space-y-5"
         >
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
             {EQUATION_PRESETS.map((p) => (
               <button
                 key={p.label}
                 type="button"
                 onClick={() => onChangeEquationInput(p.eq)}
-                className="px-2.5 py-1 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap"
+                className="px-2.5 py-1 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors whitespace-nowrap shrink-0"
               >
                 {p.label}: <span className="font-mono">{p.eq}</span>
               </button>
@@ -291,11 +292,11 @@ export default function AlgebraSolver({
             equationOutcome.solution && (
               <div className="space-y-4">
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                  <div className="space-y-1 min-w-0">
+                  <div className="space-y-1 min-w-0 flex-1">
                     <div className="text-xs font-mono text-amber-700 dark:text-amber-400 font-medium">
                       {equationOutcome.solution.classification}
                     </div>
-                    <p className="font-mono tabular-nums text-xl font-semibold text-slate-900 dark:text-slate-100 truncate">
+                    <p className="font-mono tabular-nums text-xl font-semibold text-slate-900 dark:text-slate-100 break-words">
                       {equationOutcome.solution.equationInput}
                     </p>
                   </div>
@@ -308,7 +309,7 @@ export default function AlgebraSolver({
                           equationOutcome.solution!.graphExpressions
                         )
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
                     >
                       <LineChart className="w-3.5 h-3.5" />
                       <span>Plot LHS & RHS</span>
@@ -316,7 +317,7 @@ export default function AlgebraSolver({
                     <button
                       type="button"
                       onClick={handleLogEquation}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
                     >
                       {logged ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
                       <span>{logged ? 'Logged' : 'Log to History'}</span>
@@ -344,26 +345,29 @@ export default function AlgebraSolver({
                             key={`${label}-${idx}`}
                             className="flex items-center justify-between gap-2 p-2.5 rounded-md bg-white dark:bg-[#121721] border border-slate-200 dark:border-slate-800"
                           >
-                            <div className="font-mono tabular-nums text-base sm:text-lg font-semibold text-amber-700 dark:text-amber-400">
+                            <div className="font-mono tabular-nums text-base sm:text-lg font-semibold text-amber-700 dark:text-amber-400 min-w-0 break-all">
                               <span className="text-xs text-slate-500 dark:text-slate-400 mr-2">
                                 {label} =
                               </span>
                               {frac ? `${frac} (${rootStr})` : rootStr}
                             </div>
-                            <div className="flex items-center gap-1">
+                            <div className="flex items-center gap-1 shrink-0">
                               <button
                                 type="button"
                                 onClick={() => onSendToCalculator(root)}
                                 title="Send to Calculator"
-                                className="p-1.5 rounded text-slate-500 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                aria-label={`Send ${label} to Calculator`}
+                                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded text-slate-500 hover:text-amber-700 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800"
                               >
                                 <Calculator className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
+                                data-ui-only="true"
                                 onClick={() => handleCopy(label, rootStr)}
                                 title="Copy value"
-                                className="p-1.5 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                aria-label={`Copy ${label} value`}
+                                className="min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 flex items-center justify-center p-1.5 rounded text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800"
                               >
                                 {copiedKey === label ? (
                                   <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -433,7 +437,7 @@ export default function AlgebraSolver({
                   key={sz}
                   type="button"
                   onClick={() => setSysSize(sz)}
-                  className={`px-3 py-1 text-xs font-medium rounded-md transition-colors ${
+                  className={`px-3 py-1 min-h-[40px] sm:min-h-0 text-xs font-medium rounded-md transition-colors ${
                     sysSize === sz
                       ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400'
@@ -462,32 +466,35 @@ export default function AlgebraSolver({
                 >
                   <input
                     type="text"
+                    inputMode="decimal"
                     aria-label={`Equation ${row} x coefficient`}
                     value={sys2[aKey]}
                     onChange={(e) =>
                       setSys2((p) => ({ ...p, [aKey]: e.target.value }))
                     }
-                    className="w-16 px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-sm font-semibold text-slate-900 dark:text-slate-100"
+                    className="w-16 min-h-[44px] sm:min-h-0 px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-base sm:text-sm font-semibold text-slate-900 dark:text-slate-100"
                   />
                   <span className="text-sm text-slate-500">x +</span>
                   <input
                     type="text"
+                    inputMode="decimal"
                     aria-label={`Equation ${row} y coefficient`}
                     value={sys2[bKey]}
                     onChange={(e) =>
                       setSys2((p) => ({ ...p, [bKey]: e.target.value }))
                     }
-                    className="w-16 px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-sm font-semibold text-slate-900 dark:text-slate-100"
+                    className="w-16 min-h-[44px] sm:min-h-0 px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-base sm:text-sm font-semibold text-slate-900 dark:text-slate-100"
                   />
                   <span className="text-sm text-slate-500">y =</span>
                   <input
                     type="text"
+                    inputMode="decimal"
                     aria-label={`Equation ${row} constant`}
                     value={sys2[cKey]}
                     onChange={(e) =>
                       setSys2((p) => ({ ...p, [cKey]: e.target.value }))
                     }
-                    className="w-16 px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-sm font-semibold text-slate-900 dark:text-slate-100"
+                    className="w-16 min-h-[44px] sm:min-h-0 px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-base sm:text-sm font-semibold text-slate-900 dark:text-slate-100"
                   />
                 </div>
               ))}
@@ -497,12 +504,13 @@ export default function AlgebraSolver({
               {sys3.map((row, rIdx) => (
                 <div
                   key={rIdx}
-                  className="flex flex-wrap items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 font-mono tabular-nums"
+                  className="flex items-center gap-1.5 sm:gap-2 p-2.5 sm:p-3 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 font-mono tabular-nums"
                 >
                   {(['x +', 'y +', 'z =', ''] as const).map((lbl, cIdx) => (
                     <React.Fragment key={cIdx}>
                       <input
                         type="text"
+                        inputMode="decimal"
                         aria-label={`Row ${rIdx + 1} column ${cIdx + 1}`}
                         value={row[cIdx]}
                         onChange={(e) => {
@@ -515,9 +523,9 @@ export default function AlgebraSolver({
                             )
                           );
                         }}
-                        className="w-14 sm:w-16 px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-sm font-semibold text-slate-900 dark:text-slate-100"
+                        className="flex-1 min-w-[42px] sm:flex-none sm:w-16 min-h-[44px] sm:min-h-0 px-1.5 sm:px-2 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-center text-base sm:text-sm font-semibold text-slate-900 dark:text-slate-100"
                       />
-                      {lbl && <span className="text-xs sm:text-sm text-slate-500">{lbl}</span>}
+                      {lbl && <span className="text-xs sm:text-sm text-slate-500 shrink-0">{lbl}</span>}
                     </React.Fragment>
                   ))}
                 </div>
@@ -533,7 +541,7 @@ export default function AlgebraSolver({
             systemOutcome.solution && (
               <div className="space-y-4">
                 <div className="p-4 rounded-lg bg-slate-50 dark:bg-[#0B0E14] border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-                  <div className="space-y-1">
+                  <div className="space-y-1 min-w-0">
                     <span className="text-xs font-mono text-amber-700 dark:text-amber-400">
                       det(A) = {formatForInput(systemOutcome.solution.determinant)}
                     </span>
@@ -562,7 +570,7 @@ export default function AlgebraSolver({
                   <button
                     type="button"
                     onClick={handleLogSystem}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 transition-colors whitespace-nowrap"
                   >
                     {logged ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
                     <span>{logged ? 'Logged' : 'Log to History'}</span>
